@@ -20,6 +20,7 @@ Sesuai dengan ketentuan tugas, repositori ini memuat beberapa jenis file berikut
 2. **Folder `Images/`**: Kumpulan file gambar dan grafik pendukung yang dihasilkan dari EMT maupun ilustrasi dokumen.
 3. **File LaTeX (`.tex`)**: Kode sumber dokumen hasil konversi dari notebook EMT yang telah disunting agar lebih rapi dan komunikatif.
 4. **File PDF (`.pdf`)**: Dokumen hasil akhir kompilasi dari file LaTeX/Markdown.
+   
 ---
 
 ## Daftar File PDF Hasil Akhir
