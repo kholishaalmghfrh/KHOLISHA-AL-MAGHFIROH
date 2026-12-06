@@ -1,0 +1,637 @@
+﻿% * KALKULUS DENGAN EULER MATH TOOLBOX (EMT)
+% 
+% Nama  : KHOLISHA AL MAGHFIROH
+%% NIM   : 25030630092 
+%% Kelas : Matematika F
+% 
+% ==============================================================================
+% 1. FUNGSI (ALJABAR, TRIGONOMETRI, EKSPONENSIAL, LOGARITMA, KOMPOSISI)
+% ==============================================================================
+% 
+% ** 1.1 Uraian Materi (Teori)
+% 
+% Dalam kalkulus, sebuah fungsi $f$ adalah suatu aturan korespondensi
+% yang menghubungkan setiap objek $x$ dalam satu himpunan (yang disebut
+% daerah asal atau domain, $D_f$) dengan sebuah nilai tunggal $f(x)$
+% dari suatu himpunan kedua (daerah kawan/kodomain), di mana himpunan
+% semua nilai yang diperoleh disebut daerah hasil (range, $R_f$).
+% 
+% Beberapa jenis fungsi elementer yang utama meliputi: 1. Fungsi
+% Aljabar: Fungsi yang dibentuk menggunakan operasi aljabar
+% (penjumlahan,    pengurangan, perkalian, pembagian, dan penarikan
+% akar), seperti fungsi    polinomial $P(x) = a_n x^n + \dots + a_0$ dan
+% fungsi rasional $R(x) = P(x)/Q(x)$. 2. Fungsi Trigonometri: Fungsi
+% yang mengaitkan sudut dengan perbandingan sisi    segitiga siku-siku
+% atau koordinat pada lingkaran satuan, seperti $\sin(x)$,    $\cos(x)$,
+% dan $\tan(x)$. Fungsi ini bersifat periodik. 3. Fungsi Eksponensial:
+% Fungsi berbentuk $f(x) = a^x$ dengan basis $a > 0, a \neq 1$.    Basis
+% yang paling sering digunakan dalam kalkulus adalah bilangan Euler $e
+% \approx 2.71828$. 4. Fungsi Logaritma: Invers dari fungsi
+% eksponensial, berbentuk $f(x) = \log_a(x)$    untuk $x > 0$. Logaritma
+% natural ditulis sebagai $\ln(x) = \log_e(x)$ (di Maxima/EMT    ditulis
+% sebagai `log(x)`). 5. Komposisi Fungsi: Diberikan dua fungsi $f$ dan
+% $g$, fungsi komposisi $(f \circ g)(x)$    didefinisikan sebagai $(f
+% \circ g)(x) = f(g(x))$.
+% 
+% ** 1.2 Mendefinisikan dan Memplot Fungsi di EMT
+% 
+% Terdapat beberapa cara mendefinisikan fungsi pada EMT: - `function
+% nama(x) := rumus` (untuk fungsi numerik), - `function nama(x) &=
+% rumus` (untuk fungsi simbolik yang juga bisa dievaluasi numerik), -
+% `function nama(x) &&= rumus` (untuk fungsi simbolik murni), - Fungsi
+% sebagai blok program EMT (`function ... endfunction`).
+% 
+% Contoh 1: Fungsi gabungan aljabar, eksponensial, dan trigonometri:
+% latex: f(x)=2x^2+e^{\sin(x)}.
+% %image% TugasAplikom6Kholisha25030630092-001.png
+% // latex: f(x)=2x^2+e^{\sin(x)}.
+>function f(x) := 2*x^2+exp(sin(x)) // Mendefinisikan fungsi numerik f(x)
+>f(0), f(1), f(pi) // Evaluasi nilai fungsi pada x=0, x=1, dan x=pi
+1
+4.31977682472
+20.7392088022
+% Penjelasan hasil:
+% Untuk x=0, f(0) = 2(0)^2 + e^0 = 1. Untuk x=1, hasilnya desimal 4.31978,
+% dan untuk x=pi, karena sin(pi)=0, maka f(pi) = 2(pi)^2 + 1 = 20.73921.
+>aspect(1.5); plot2d("f(x)",-3,3): // Memplot kurva fungsi f(x) pada interval [-3, 3]
+ %image% TugasAplikom6Kholisha25030630092-002.png
+% 
+% Contoh 2: Fungsi rasional dengan bentuk akar:
+% latex: g(x)=\frac{\sqrt{x^2-3x}}{x+1}.
+>function g(x) := sqrt(x^2-3*x)/(x+1)
+>g(3), g(0)
+0
+0
+% Penjelasan hasil:
+% Domain riil fungsi g(x) mensyaratkan x^2 - 3x >= 0 dan x != -1, yaitu x <= 0 atau x >= 3.
+% Oleh karena itu pada x=3 dan x=0 nilainya 0, sedangkan pada x=1 akan menghasilkan error
+% karena akar bilangan negatif (bilangan kompleks).
+>plot2d("g(x)",-5,6): // Memplot kurva g(x); terlihat celah kosong pada interval (0, 3)
+ %image% TugasAplikom6Kholisha25030630092-003.png
+% 
+% Contoh 3: Komposisi Fungsi dan Visualisasinya
+>function h(x) := f(g(x)) // Komposisi h(x) = f(g(x))
+>function u(x) := g(f(x)) // Komposisi u(x) = g(f(x))
+>h(5), u(5)
+2.20920171961
+0.950898070639
+% Memplot kurva f(x), g(x), h(x), dan u(x) dalam satu bidang koordinat:
+>plot2d(["f(x)","g(x)","h(x)","u(x)"],-4,5,color=[black,blue,red,green],ylim=[-2,15]):
+Argument ylim not in parameter list of function plot2d.
+
+Parameters:
+xv, yv, btest, a, b, c, d, xmin, xmax, r, n, logplot, grid,  ..
+frame, framecolor, square, color, thickness, style, auto,  ..
+add, user, delta, points, addpoints, pointstyle, bar, histogram,  ..
+distribution, even, steps, own, adaptive, hue, level, contour,  ..
+nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor,  ..
+contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral,  ..
+cgrid, vertical, smaller, dl, niveau, levels
+
+Error in:
+... ],-4,5,color=[black,blue,red,green],ylim=[-2,15]): ...
+                                                     ^
+% 
+% ** 1.3 Contoh Soal Tambahan dari Buku Kalkulus (Purcell / Stewart)
+% 
+% Soal 1.1:
+% Diberikan fungsi $f(x) = \ln(x^2 + 1)$ dan $g(x) = \sqrt{x - 2}$.
+% Tentukan rumus eksak dan grafik dari komposisi $(f \circ g)(x)$ serta tentukan
+% nilai dari $(f \circ g)(6)$.
+>function f1(x) &= log(x^2+1);
+>function g1(x) &= sqrt(x-2);
+>function fog1(x) &= f1(g1(x)); $'fog(x) = fog1(x)
+ %image% TugasAplikom6Kholisha25030630092-004.png
+% // latex: {\it fog}\left(x\right)=\log \left(x-1\right)
+>$fog1(6), $float(%)
+ %image% TugasAplikom6Kholisha25030630092-005.png
+% // latex: \log 5
+ %image% TugasAplikom6Kholisha25030630092-006.png
+% // latex: 1.6094379124341
+>plot2d(["f1(x)","g1(x)","fog1(x)"],2,10,color=[blue,green,red]):
+ %image% TugasAplikom6Kholisha25030630092-007.png
+% Penjelasan hasil:
+% Komposisi f(g(x)) menghasilkan ln((sqrt(x-2))^2 + 1) = ln(x - 1) dengan domain x >= 2.
+% Pada x = 6, nilai eksaknya adalah ln(5) atau sekitar 1.60944.
+% 
+% Soal 1.2:
+% Sebuah fungsi sepotong-sepotong (piecewise) didefinisikan sebagai:
+% latex: p(x) = \begin{cases} x^2 - 1 & \text{untuk } x < 1 \\ 2\cos(\pi x) & \text{untuk } x \ge 1 \end{cases}
+% Hitung nilai $p(-2)$, $p(1)$, $p(2)$, dan gambarkan grafiknya pada $[-3, 3]$.
+>function map p(x) ...
+$  if x < 1 then return x^2 - 1
+$  else return 2*cos(pi*x)
+$  endif;
+$endfunction
+>p(-2), p(1), p(2)
+3
+-2
+2
+>plot2d("p(x)",-3,3):
+ %image% TugasAplikom6Kholisha25030630092-008.png
+% Penjelasan hasil:
+% Kata kunci `map` memungkinkan fungsi menerima input vektor untuk keperluan plotting.
+% Terlihat pada grafik terjadi diskontinuitas lompat pada x = 1 (dari nilai 0 melompat ke -2).
+% 
+% 
+% ==============================================================================
+% 2. LIMIT FUNGSI
+% ==============================================================================
+% 
+% ** 2.1 Uraian Materi (Teori)
+% 
+% Secara intuitif, $\lim_{x \to c} f(x) = L$ berarti bahwa nilai $f(x)$ dapat dibuat
+% sedekat mungkin ke $L$ dengan cara mengambil $x$ cukup dekat ke $c$ (tetapi $x \neq c$).
+% 
+% - Limit Kiri: $\lim_{x \to c^-} f(x) = L_1$ (pendekatan dari nilai $x < c$).
+% - Limit Kanan: $\lim_{x \to c^+} f(x) = L_2$ (pendekatan dari nilai $x > c$).
+% - Teorema Eksistensi Limit: $\lim_{x \to c} f(x) = L$ jika dan hanya jika
+%   $\lim_{x \to c^-} f(x) = L$ dan $\lim_{x \to c^+} f(x) = L$.
+% 
+% Di EMT/Maxima, perintah `limit(ekspresi, variabel, titik, arah)` digunakan untuk
+% menghitung limit secara simbolik, dengan opsi arah `plus` (kanan) atau `minus` (kiri).
+% 
+% ** 2.2 Perhitungan Limit dan Visualisasinya
+% 
+% Melengkapi grafik dari contoh-contoh limit pada modul:
+>$showev('limit(((x/8)^(1/3)-1)/(x-8),x,8))
+ %image% TugasAplikom6Kholisha25030630092-009.png
+% // latex: \lim_{x\rightarrow 8}{\frac{\frac{x^{\frac{1}{3}}}{2}-1}{x-8}}=  \frac{1}{24}
+>plot2d("((x/8)^(1/3)-1)/(x-8)",0,16); plot2d(8,1/24,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-010.png
+% Penjelasan: Fungsi memiliki lubang (diskontinuitas dapat dihapus) di (8, 1/24).
+% 
+>$showev('limit(1/(2*x-1),x,0))
+ %image% TugasAplikom6Kholisha25030630092-011.png
+% // latex: \lim_{x\rightarrow 0}{\frac{1}{2\,x-1}}=-1
+>plot2d("1/(2*x-1)",-2,2,c=-10,d=10); plot2d(0,-1,>points,style="o#",>add):
+ %image% TugasAplikom6Kholisha25030630092-012.png
+% Penjelasan: Fungsi kontinu di x=0 dengan nilai -1, namun memiliki asimtot tegak di x=1/2.
+% 
+>$showev('limit((x^2-3*x-10)/(x-5),x,5))
+ %image% TugasAplikom6Kholisha25030630092-013.png
+% // latex: \lim_{x\rightarrow 5}{\frac{x^2-3\,x-10}{x-5}}=7
+>plot2d("(x^2-3*x-10)/(x-5)",0,8); plot2d(5,7,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-014.png
+% Penjelasan: Setelah difaktorkan menjadi (x-5)(x+2)/(x-5), limitnya menuju 5+2 = 7.
+% 
+>$showev('limit(sqrt(x^2+x)-x,x,inf))
+ %image% TugasAplikom6Kholisha25030630092-015.png
+% // latex: \lim_{x\rightarrow \infty }{\sqrt{x^2+x}-x}=\frac{1}{2}
+>plot2d("sqrt(x^2+x)-x",0,50); plot2d("0.5",0,50,color=red,>add):
+ %image% TugasAplikom6Kholisha25030630092-016.png
+% Penjelasan: Kurva mendekati garis asimtot datar y = 1/2 saat x menuju tak hingga.
+% 
+% Limit Kiri dan Limit Kanan pada fungsi nilai mutlak:
+>$showev('limit(abs(x-1)/(x-1),x,1,minus))
+ %image% TugasAplikom6Kholisha25030630092-017.png
+% // latex: \lim_{x\uparrow 1}{\frac{\left| x-1\right| }{x-1}}=-1
+>$showev('limit(abs(x-1)/(x-1),x,1,plus))
+ %image% TugasAplikom6Kholisha25030630092-018.png
+% // latex: \lim_{x\downarrow 1}{\frac{\left| x-1\right| }{x-1}}=1
+>plot2d("abs(x-1)/(x-1)",-2,4,c=-2,d=2); ...
+>plot2d(1,-1,>points,style="ow",>add); plot2d(1,1,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-019.png
+> 
+% Penjelasan hasil:
+% Limit kiri di x=1 adalah -1, sedangkan limit kanan di x=1 adalah 1. Karena limit kiri
+% tidak sama dengan limit kanan, maka limit dua arah di x=1 tidak ada (`und`).
+% 
+% Limit Trigonometri dan Eksponensial Penting:
+>$showev('limit((1-cos(x))/x,x,0))
+ %image% TugasAplikom6Kholisha25030630092-020.png
+% // latex: \lim_{x\rightarrow 0}{\frac{1-\cos x}{x}}=0
+>plot2d("(1-cos(x))/x",-pi,pi); plot2d(0,0,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-021.png
+% 
+>$showev('limit((1+x)^(1/x),x,0))
+ %image% TugasAplikom6Kholisha25030630092-022.png
+% // latex: \lim_{x\rightarrow 0}{\left(x+1\right)^{\frac{1}{x}}}=e
+>plot2d("(1+x)^(1/x)",-0.5,2); plot2d(0,E,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-023.png
+% 
+>$showev('limit((E^x-E^2)/(x-2),x,2))
+ %image% TugasAplikom6Kholisha25030630092-024.png
+% // latex: \lim_{x\rightarrow 2}{\frac{e^{x}-e^2}{x-2}}=e^2
+>plot2d("(E^x-E^2)/(x-2)",0,4); plot2d(2,E^2,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-025.png
+% 
+% ** 2.3 Contoh Soal Tambahan dari Buku Kalkulus
+% 
+% Soal 2.1 (Limit Trigonometri):
+% Hitunglah nilai eksak dari $\lim_{x \to 0} \frac{\tan(3x) - \sin(3x)}{x^3}$ dan
+% konfirmasi hasilnya menggunakan grafik.
+>$showev('limit((tan(3*x)-sin(3*x))/x^3,x,0))
+ %image% TugasAplikom6Kholisha25030630092-026.png
+% // latex: \lim_{x\rightarrow 0}{\frac{\tan \left(3\,x\right)-\sin \left(3\,x  \right)}{x^3}}=\frac{27}{2}
+>plot2d("(tan(3*x)-sin(3*x))/x^3",-0.4,0.4); plot2d(0,27/2,>points,style="ow",>add):
+ %image% TugasAplikom6Kholisha25030630092-027.png
+% Penjelasan hasil:
+% Menggunakan identitas trigonometri atau deret Taylor, limit tersebut bernilai eksak 27/2 = 13.5,
+% yang terkonfirmasi oleh puncak kurva yang menuju titik berlubang (0, 13.5).
+% 
+% Soal 2.2 (Limit Tak Hingga Fungsi Rasional):
+% Tentukan asimtot datar dari fungsi $f(x) = \frac{4x^3 - 2x + 1}{2x^3 + 5x^2 - 7}$
+% dengan menghitung limitnya di $+\infty$ dan $-\infty$.
+>$showev('limit((4*x^3-2*x+1)/(2*x^3+5*x^2-7),x,inf))
+ %image% TugasAplikom6Kholisha25030630092-028.png
+% // latex: \lim_{x\rightarrow \infty }{\frac{4\,x^3-2\,x+1}{2\,x^3+5\,x^2-7}}=  2
+>$showev('limit((4*x^3-2*x+1)/(2*x^3+5*x^2-7),x,minf))
+ %image% TugasAplikom6Kholisha25030630092-029.png
+% // latex: \lim_{x\rightarrow  -\infty }{\frac{4\,x^3-2\,x+1}{2\,x^3+5\,x^2-7}  }=2
+>plot2d("(4*x^3-2*x+1)/(2*x^3+5*x^2-7)",-20,20,c=-5,d=8); ...
+>plot2d("2",-20,20,color=red,>add):
+ %image% TugasAplikom6Kholisha25030630092-030.png
+% Penjelasan hasil:
+% Karena derajat pembilang dan penyebut sama (berderajat 3), limit di $+\infty$ maupun $-\infty$
+% adalah rasio koefisien pangkat tertingginya, yaitu 4/2 = 2 (garis merah putus-putus/solid).
+% 
+% 
+% ==============================================================================
+% 3. TURUNAN FUNGSI
+% ==============================================================================
+% 
+% ** 3.1 Uraian Materi (Teori)
+% 
+% Turunan pertama fungsi $f$ terhadap $x$, ditulis $f'(x)$ atau $\frac{df}{dx}$,
+% didefinisikan sebagai limit dari hasil bagi selisih:
+% latex: f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+% asalkan limit tersebut ada. Secara geometris, $f'(c)$ menyatakan kemiringan (gradien)
+% garis singgung kurva $y = f(x)$ di titik $(c, f(c))$.
+% 
+% Sifat-sifat Utama Turunan (Aturan Diferensiasi):
+% 1. Aturan Konstanta & Pangkat: $\frac{d}{dx}(c) = 0$ dan $\frac{d}{dx}(x^n) = nx^{n-1}$.
+% 2. Aturan Kelipatan & Jumlah: $(cf)' = cf'$ dan $(f \pm g)' = f' \pm g'$.
+% 3. Aturan Hasil Kali (Product Rule): $(f \cdot g)' = f'g + fg'$.
+% 4. Aturan Hasil Bagi (Quotient Rule): $(f / g)' = \frac{f'g - fg'}{g^2}$.
+% 5. Aturan Rantai (Chain Rule): $(f(g(x)))' = f'(g(x)) \cdot g'(x)$.
+% 
+% ** 3.2 Pembuktian Rumus Turunan Melalui Definisi Limit (Menjawab Pertanyaan Modul)
+% 
+% 1. Mengapa $\lim_{h \to 0} \frac{(x+h)^n - x^n}{h} = n x^{n-1}$?
+% Penjelasan: Berdasarkan Teorema Binomial, $(x+h)^n = x^n + n x^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \dots + h^n$.
+% Jika dikurangi $x^n$ dan dibagi $h$, tersisa $n x^{n-1} + h \left[\frac{n(n-1)}{2}x^{n-2} + \dots + h^{n-1}\right]$.
+% Saat $h \to 0$, semua suku yang memuat faktor $h$ menjadi 0, sehingga tersisa $n x^{n-1}$.
+% 
+% 2. Mengapa $\lim_{h \to 0} \frac{\sin(x+h) - \sin(x)}{h} = \cos(x)$?
+% Penjelasan: Menggunakan identitas $\sin(x+h) = \sin(x)\cos(h) + \cos(x)\sin(h)$, maka:
+% $\frac{\sin(x)(\cos(h)-1) + \cos(x)\sin(h)}{h} = \sin(x)\frac{\cos(h)-1}{h} + \cos(x)\frac{\sin(h)}{h}$.
+% Karena $\lim_{h \to 0}\frac{\cos(h)-1}{h} = 0$ dan $\lim_{h \to 0}\frac{\sin(h)}{h} = 1$,
+% maka hasilnya adalah $\sin(x)(0) + \cos(x)(1) = \cos(x)$.
+% 
+% 3. Mengapa $\lim_{h \to 0} \frac{\ln(x+h) - \ln(x)}{h} = \frac{1}{x}$?
+% Penjelasan: Menggunakan sifat logaritma $\ln(x+h) - \ln(x) = \ln\left(\frac{x+h}{x}\right) = \ln\left(1 + \frac{h}{x}\right)$.
+% Bentuk limit menjadi $\lim_{h \to 0} \frac{1}{h}\ln\left(1 + \frac{h}{x}\right) = \lim_{h \to 0} \ln\left[\left(1 + \frac{h}{x}\right)^{1/h}\right]$.
+% Misalkan $u = h/x$, saat $h \to 0$ maka $u \to 0$, sehingga $\ln\left[\lim_{u \to 0} (1+u)^{\frac{1}{ux}}\right] = \ln(e^{1/x}) = \frac{1}{x}$.
+% 
+% 4. Mengapa untuk $f(x) = x^x$ ($x>0$), $f'(x) = x^x(\ln(x)+1)$?
+% Penjelasan: Tulis $y = x^x \implies \ln(y) = x\ln(x)$. Turunkan kedua ruas secara implisit
+% terhadap $x$: $\frac{1}{y}\frac{dy}{dx} = 1 \cdot \ln(x) + x \cdot \frac{1}{x} = \ln(x) + 1$.
+% Kalikan kedua ruas dengan $y = x^x$, diperoleh $\frac{dy}{dx} = x^x(\ln(x) + 1)$.
+>plot2d("x^x",0.01,2): // Plot kurva y = x^x
+ %image% TugasAplikom6Kholisha25030630092-031.png
+% 
+% 5. Mengapa $\lim_{h \to 0} \frac{\tan(x+h) - \tan(x)}{h} = \frac{1}{\cos^2(x)} = \sec^2(x)$?
+% Penjelasan: Dengan identitas $\tan(x+h) - \tan(x) = \frac{\sin(x+h-x)}{\cos(x+h)\cos(x)} = \frac{\sin(h)}{\cos(x+h)\cos(x)}$.
+% Saat dibagi $h$ dan diambil $h \to 0$, $\frac{\sin(h)}{h} \to 1$ dan $\cos(x+h) \to \cos(x)$,
+% menghasilkan $\frac{1}{\cos^2(x)}$.
+% 
+% 6. Apa perbedaan perintah `diff(f, x)` dan `diffc(f, x)` di EMT?
+% Penjelasan: `diff(f, x)` menghitung turunan pertama secara numerik menggunakan metode
+% beda pusat (central difference) standar, sedangkan `diffc(f, x)` menggunakan metode
+% step kompleks (complex-step derivative approximation) yang jauh lebih akurat karena
+% terhindar dari galat pembatalan (subtractive cancellation) pada aritmetika floating-point.
+% 
+% ** 3.3 Contoh Soal Tambahan dari Buku Kalkulus (Aplikasi Turunan & Ekstrem Lokal)
+% 
+% Soal 3.1 (Aturan Rantai & Hasil Bagi):
+% Tentukan turunan pertama dari fungsi $f(x) = \frac{e^{2x}}{\sin(x) + 2}$ menggunakan
+% perintah `diff` di Maxima, lalu gambarkan kurva fungsi dan turunannya pada $[-2, 2]$.
+>function g3(x) &= exp(2*x)/(sin(x)+2);
+>function dg3(x) &= diff(g3(x),x); $'dg3(x) = factor(dg3(x))
+ %image% TugasAplikom6Kholisha25030630092-032.png
+% // latex: {\it dg_3}\left(x\right)=\frac{e^{2\,x}\,\left(2\,\sin x-\cos x+4  \right)}{\left(\sin x+2\right)^2}
+>plot2d(["g3(x)","dg3(x)"],-2,2,color=[blue,red]):
+ %image% TugasAplikom6Kholisha25030630092-033.png
+% Penjelasan hasil:
+% Dengan aturan hasil bagi, diperoleh $g'(x) = \frac{e^{2x}(2\sin(x) - \cos(x) + 4)}{(\sin(x)+2)^2}$.
+% Pada grafik, kurva merah (turunan) selalu bernilai positif pada [-2, 2], yang menunjukkan
+% bahwa kurva biru (fungsi asli) selalu monoton naik pada interval tersebut.
+% 
+% Soal 3.2 (Optimasi / Garis Singgung & Titik Stasioner):
+% Tentukan titik maksimum lokal dan minimum lokal dari fungsi polinomial
+% $P(x) = x^3 - 3x^2 - 9x + 5$ pada interval $[-2, 4]$, serta persamaan garis singgungnya di $x = 1$.
+>function P(x) &= x^3 - 3*x^2 - 9*x + 5;
+>function dP(x) &= diff(P(x),x); $'dP(x) = dP(x)
+ %image% TugasAplikom6Kholisha25030630092-034.png
+% // latex: {\it dP}\left(x\right)=3\,x^2-6\,x-9
+>titikkritis &= solve(dP(x)=0, x); $titikkritis
+ %image% TugasAplikom6Kholisha25030630092-035.png
+% // latex: \left[ x=3 , x=-1 \right] 
+>P(-1), P(3) // Nilai fungsi di titik-titik kritis
+10
+-22
+>msinggung &= dP(1); y1 &= P(1);
+>function gsinggung(x) &= y1 + msinggung*(x - 1); $'ysinggung = gsinggung(x)
+ %image% TugasAplikom6Kholisha25030630092-036.png
+% // latex: {\it ysinggung}=-12\,\left(x-1\right)-6
+>plot2d(["P(x)","dP(x)","gsinggung(x)"],-2.5,4.5,color=[blue,red,green]):
+ %image% TugasAplikom6Kholisha25030630092-037.png
+% Penjelasan hasil:
+% Turunan $P'(x) = 3x^2 - 6x - 9 = 0$ menghasilkan titik kritis di $x = -1$ (maksimum lokal dengan
+% nilai $P(-1) = 10$) dan $x = 3$ (minimum lokal dengan nilai $P(3) = -22$).
+% Garis singgung di $x = 1$ memiliki gradien $m = P'(1) = -12$ dengan persamaan $y = 6 - 12x$ (garis hijau).
+% 
+% 
+% ==============================================================================
+% 4. INTEGRAL TAK TENTU
+% ==============================================================================
+% 
+% ** 4.1 Uraian Materi (Teori)
+% 
+% Fungsi $F(x)$ disebut antiturunan (anti-derivatif) dari $f(x)$ pada suatu interval $I$
+% jika $F'(x) = f(x)$ untuk semua $x \in I$. Himpunan semua antiturunan dari $f(x)$ disebut
+% Integral Tak Tentu, dinotasikan dengan:
+% latex: \int f(x) \, dx = F(x) + C
+% dengan $C$ adalah konstanta integrasi sebarang.
+% 
+% Rumus-rumus Dasar Integral Tak Tentu:
+% 1. $\int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$
+% 2. $\int \frac{1}{x} \, dx = \ln|x| + C$
+% 3. $\int e^{kx} \, dx = \frac{1}{k}e^{kx} + C$
+% 4. $\int \sin(kx) \, dx = -\frac{1}{k}\cos(kx) + C$ dan $\int \cos(kx) \, dx = \frac{1}{k}\sin(kx) + C$
+% 5. Teknik Integrasi: Substitusi ($\int f(g(x))g'(x)dx = \int f(u)du$) dan
+%    Integral Parsial ($\int u \, dv = uv - \int v \, du$).
+% 
+% ** 4.2 Contoh Perhitungan dan Kurva Keluarga Antiturunan
+% 
+% Contoh 4.1 (Integral Substitusi Trigonometri & Eksponensial):
+% Hitunglah $\int x e^{-x^2} \, dx$ dan $\int \frac{\ln(x)}{x} \, dx$.
+>$showev('integrate(x*exp(-x^2), x))
+ %image% TugasAplikom6Kholisha25030630092-038.png
+% // latex: \int {x\,e^ {- x^2 }}{\;dx}=-\frac{e^ {- x^2 }}{2}
+>$showev('integrate(log(x)/x, x))
+ %image% TugasAplikom6Kholisha25030630092-039.png
+% // latex: \int {\frac{\log x}{x}}{\;dx}=\frac{\log ^2x}{2}
+% 
+% Contoh 4.2 (Visualisasi Keluarga Kurva Antiturunan):
+% Diberikan $f(x) = 3x^2 - 3$. Antiturunannya adalah $F(x) = x^3 - 3x + C$.
+% Berikut adalah kurva $f(x)$ (hitam) beserta beberapa kurva antiturunannya untuk $C = -2, 0, 2, 4$:
+>function f4(x) &= 3*x^2 - 3;
+>function F4(x) &= integrate(f4(x), x); $'F4(x) = F4(x)
+ %image% TugasAplikom6Kholisha25030630092-040.png
+% // latex: {\it F_4}\left(x\right)=x^3-3\,x
+>plot2d(["f4(x)","F4(x)-2","F4(x)","F4(x)+2","F4(x)+4"],-2.5,2.5,color=[black,blue,red,green,cyan]):
+ %image% TugasAplikom6Kholisha25030630092-041.png
+% Penjelasan hasil:
+% Setiap kurva antiturunan memiliki kemiringan garis singgung yang identik pada setiap
+% absis $x$ yang sama (hanya bergeser secara vertikal sejauh konstanta $C$), dan titik
+% ekstrem lokal pada kurva $F(x)$ tepat berada pada titik potong kurva $f(x)$ dengan sumbu-x ($x = \pm 1$).
+% 
+% Contoh 4.3 (Integral Parsial dari Buku Kalkulus):
+% Hitunglah $\int x^2 \sin(x) \, dx$ dan $\int e^x \cos(x) \, dx$.
+>$showev('integrate(x^2*sin(x), x))
+ %image% TugasAplikom6Kholisha25030630092-042.png
+% // latex: \int {x^2\,\sin x}{\;dx}=2\,x\,\sin x+\left(2-x^2\right)\,\cos x
+>$showev('integrate(exp(x)*cos(x), x))
+ %image% TugasAplikom6Kholisha25030630092-043.png
+% // latex: \int {e^{x}\,\cos x}{\;dx}=\frac{e^{x}\,\left(\sin x+\cos x\right)  }{2}
+% Penjelasan hasil:
+% Maxima menyelesaikan kedua integral parsial berulang tersebut secara eksak.
+% Untuk $\int e^x \cos(x) dx$, hasilnya adalah $\frac{e^x(\sin(x)+\cos(x))}{2} + C$.
+% 
+% 
+% ==============================================================================
+% 5. INTEGRAL TENTU DAN APLIKASINYA
+% ==============================================================================
+% 
+% ** 5.1 Uraian Materi (Teori)
+% 
+% Integral tentu dari fungsi $f$ pada selang $[a, b]$ didefinisikan sebagai limit jumlah Riemann:
+% latex: \int_a^b f(x) \, dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \Delta x
+% Berdasarkan Teorema Dasar Kalkulus (TDK), jika $f$ kontinu pada $[a, b]$ dan $F$ adalah
+% sembarang antiturunan dari $f$, maka:
+% latex: \int_a^b f(x) \, dx = F(b) - F(a).
+% 
+% Pembuktian nilai integral tak wajar $\int_0^\infty e^{-x^2} \, dx = \frac{\sqrt{\pi}}{2}$ (dari modul):
+% Penjelasan: Misalkan $I = \int_0^\infty e^{-x^2} dx$. Maka $I^2 = \left(\int_0^\infty e^{-x^2} dx\right)\left(\int_0^\infty e^{-y^2} dy\right) = \int_0^\infty \int_0^\infty e^{-(x^2+y^2)} dx dy$.
+% Dengan mengubah ke koordinat kutub ($x^2+y^2 = r^2$, $dx dy = r dr d\theta$, $0 \le r < \infty$, $0 \le \theta \le \pi/2$):
+% $I^2 = \int_0^{\pi/2} \int_0^\infty e^{-r^2} r dr d\theta = \frac{\pi}{2} \left[-\frac{1}{2}e^{-r^2}\right]_0^\infty = \frac{\pi}{4} \implies I = \frac{\sqrt{\pi}}{2}$.
+% 
+% ** 5.2 Contoh Aplikasi Integral Tentu (Luas, Volume Benda Putar, Panjang Kurva)
+% 
+% Soal 5.1 (Luas Daerah di Antara Dua Kurva):
+% Tentukan luas daerah yang dibatasi oleh kurva $y = 4 - x^2$ dan garis $y = x + 2$.
+>function c1(x) &= 4 - x^2;
+>function c2(x) &= x + 2;
+>batas &= solve(c1(x)=c2(x), x); $batas
+ %image% TugasAplikom6Kholisha25030630092-044.png
+% // latex: \left[ x=1 , x=-2 \right] 
+>$showev('integrate(c1(x)-c2(x), x, -2, 1))
+ %image% TugasAplikom6Kholisha25030630092-045.png
+% // latex: \int_{-2}^{1}{-x^2-x+2\;dx}=\frac{9}{2}
+>x = linspace(-2, 1, 200); xi = flipx(x);
+>plot2d("c1(x)",-3,2); plot2d("c2(x)",>add,color=red); ...
+>plot2d(x|xi, c1(x)|c2(xi), >filled, style="/", fillcolor=cyan, >add):
+ %image% TugasAplikom6Kholisha25030630092-046.png
+% Penjelasan hasil:
+% Kedua kurva berpotongan di $x = -2$ dan $x = 1$. Dengan kurva parabola berada di atas
+% garis lurus pada $[-2, 1]$, luas daerah yang diarsir adalah $\int_{-2}^1 ((4-x^2)-(x+2))dx = \frac{9}{2} = 4.5$.
+% 
+% Soal 5.2 (Volume Benda Putar - Metode Cakram):
+% Hitunglah volume benda putar yang terjadi jika daerah di bawah kurva $y = \sqrt{x}$
+% pada interval $[0, 4]$ diputar mengelilingi sumbu-x sejauh $360^\circ$.
+% Rumus: $V = \pi \int_a^b [f(x)]^2 \, dx$.
+>function fv(x) &= sqrt(x);
+>$showev('integrate(pi * fv(x)^2, x, 0, 4))
+ %image% TugasAplikom6Kholisha25030630092-047.png
+% // latex: \pi\,\int_{0}^{4}{x\;dx}=8\,\pi
+>plot3d("x", "sqrt(x)*cos(y)", "sqrt(x)*sin(y)", ...
+>xmin=0, xmax=4, ymin=0, ymax=2*pi, n=[30,40], >hue):
+ %image% TugasAplikom6Kholisha25030630092-048.png
+% Penjelasan hasil:
+% Volume paraboloida yang terbentuk adalah $\pi \int_0^4 (\sqrt{x})^2 dx = \pi \left[\frac{1}{2}x^2\right]_0^4 = 8\pi \approx 25.1327$ satuan volume.
+% 
+% Soal 5.3 (Pembuktian Keliling Lingkaran dengan Panjang Kurva Parametrik):
+% Tunjukkan bahwa keliling lingkaran berjari-jari $r$ adalah $K = 2\pi r$.
+>&assume(r>0);
+>function xl(t) &= r*cos(t);
+>function yl(t) &= r*sin(t);
+>dsl &= trigsimp(sqrt(diff(xl(t),t)^2 + diff(yl(t),t)^2)); $dsl
+ %image% TugasAplikom6Kholisha25030630092-049.png
+% // latex: r
+>$showev('integrate(dsl, t, 0, 2*pi))
+ %image% TugasAplikom6Kholisha25030630092-050.png
+% // latex: 2\,\pi\,r=2\,\pi\,r
+>&forget(r>0); 
+>plot2d("cos(x)","sin(x)",xmin=0,xmax=2*pi,square=1):
+ %image% TugasAplikom6Kholisha25030630092-051.png
+% Penjelasan hasil:
+% Elemen panjang busur $ds = \sqrt{(-r\sin t)^2 + (r\cos t)^2} = r$. Diintegralkan dari
+% $0$ sampai $2\pi$ menghasilkan keliling lingkaran $2\pi r$.
+% 
+% Soal 5.4 (Kurvatur Kurva Eksponensial $y = e^x$):
+% Tentukan fungsi kurvatur $\kappa(x)$ dari kurva $y = e^x$ dan nilai kurvaturnya di $x = 0$.
+>function fe(x) &= exp(x);
+>function ke(x) &= diff(fe(x),x,2)/(1 + diff(fe(x),x)^2)^(3/2); $'kappa(x) = ke(x)
+ %image% TugasAplikom6Kholisha25030630092-052.png
+% // latex: {\it kappa}\left(x\right)=\frac{e^{x}}{\left(e^{2\,x}+1\right)^{  \frac{3}{2}}}
+>$ke(0), $float(%)
+ %image% TugasAplikom6Kholisha25030630092-053.png
+% // latex: \frac{1}{2^{\frac{3}{2}}}
+ %image% TugasAplikom6Kholisha25030630092-054.png
+% // latex: 0.3535533905932737
+>plot2d(["fe(x)","ke(x)"],-2,2,color=[blue,red]):
+ %image% TugasAplikom6Kholisha25030630092-055.png
+% Penjelasan hasil:
+% Kurvatur untuk $y = e^x$ adalah $\kappa(x) = \frac{e^x}{(1+e^{2x})^{3/2}}$. Pada titik $(0,1)$,
+% kelengkungannya bernilai $\frac{1}{2\sqrt{2}} \approx 0.35355$.
+% 
+% 
+% ==============================================================================
+% 6. BARISAN DAN DERET
+% ==============================================================================
+% 
+% ** 6.1 Uraian Materi (Teori)
+% 
+% 1. Barisan Tak Hingga $\{a_n\}$: Suatu fungsi yang daerah asalnya adalah himpunan bilangan
+%    asli $\{1, 2, 3, \dots\}$. Barisan $\{a_n\}$ dikatakan konvergen ke $L$ jika $\lim_{n \to \infty} a_n = L$.
+%    Jika limitnya tidak ada atau tak hingga, barisan dikatakan divergen.
+% 2. Deret Tak Hingga $\sum_{n=1}^\infty a_n$: Penjumlahan suku-suku barisan. Didefinisikan melalui
+%    barisan jumlah parsial $S_N = \sum_{n=1}^N a_n$. Jika $\lim_{N \to \infty} S_N = S$ (berhingga),
+%    maka deret konvergen dengan jumlah $S$.
+% 3. Deret Geometri: $\sum_{n=0}^\infty a r^n = \frac{a}{1-r}$ (konvergen jika $|r| < 1$).
+% 4. Deret-p: $\sum_{n=1}^\infty \frac{1}{n^p}$ (konvergen jika $p > 1$, divergen jika $p \le 1$).
+% 5. Deret Taylor & Maclaurin: Representasi fungsi sebagai deret pangkat di sekitar $x=a$:
+%    $f(x) = \sum_{k=0}^\infty \frac{f^{(k)}(a)}{k!}(x-a)^k$.
+% 
+% ** 6.2 Perhitungan Limit Barisan dan Jumlah Deret di EMT
+% 
+% Contoh 6.1 (Limit Barisan):
+% Selidiki kekonvergenan barisan $a_n = \frac{3n^2 - 2n + 1}{5n^2 + 4}$ dan gambarkan 30 suku pertamanya.
+>$showev('limit((3*n^2-2*n+1)/(5*n^2+4), n, inf))
+ %image% TugasAplikom6Kholisha25030630092-056.png
+% // latex: \lim_{n\rightarrow \infty }{\frac{3\,n^2-2\,n+1}{5\,n^2+4}}=\frac{3  }{5}
+>nvec = 1:30; avec = (3*nvec^2-2*nvec+1)/(5*nvec^2+4);
+>plot2d(nvec, avec, >points, style="o#"); plot2d("0.6",1,30,color=red,>add):
+ %image% TugasAplikom6Kholisha25030630092-057.png
+% Penjelasan hasil:
+% Limit barisan saat $n \to \infty$ adalah $3/5 = 0.6$, sehingga barisan konvergen ke $0.6$.
+% Pada plot terlihat titik-titik suku barisan semakin merapat ke garis horizontal $y = 0.6$.
+% 
+% Contoh 6.2 (Deret Berhingga dan Tak Hingga):
+% Hitung jumlah deret geometri $\sum_{k=0}^\infty 5 \left(\frac{1}{3}\right)^k$ dan deret teleskopik
+% $\sum_{k=1}^n \frac{1}{k(k+1)}$.
+>$'sum(5*(1/3)^k, k, 0, inf) = ev(sum(5*(1/3)^k, k, 0, inf), simpsum=true)
+ %image% TugasAplikom6Kholisha25030630092-058.png
+% // latex: 5\,\sum_{k=0}^{\infty }{\frac{1}{3^{k}}}=\frac{15}{2}
+>$'sum(1/(k*(k+1)), k, 1, n) = factor(ev(sum(1/(k*(k+1)), k, 1, n), simpsum=true))
+ %image% TugasAplikom6Kholisha25030630092-059.png
+% // latex: \sum_{k=1}^{n}{\frac{1}{k\,\left(k+1\right)}}=\sum_{k=1}^{n}{\frac{  1}{k\,\left(k+1\right)}}
+>$'sum(1/(k*(k+1)), k, 1, inf) = ev(sum(1/(k*(k+1)), k, 1, inf), simpsum=true)
+ %image% TugasAplikom6Kholisha25030630092-060.png
+% // latex: \sum_{k=1}^{\infty }{\frac{1}{k\,\left(k+1\right)}}=\sum_{k=1}^{  \infty }{\frac{1}{k^2+k}}
+% Penjelasan hasil:
+% Deret geometri dengan $a=5$ dan $r=1/3$ konvergen ke $\frac{5}{1 - 1/3} = \frac{15}{2} = 7.5$.
+% Deret teleskopik memiliki jumlah parsial ke-n sebesar $\frac{n}{n+1}$, dan jumlah tak hingganya adalah $1$.
+% 
+% Contoh 6.3 (Deret Maclaurin untuk $\sin(x)$ dan Visualisasi Hampiran):
+>$'sin(x) = taylor(sin(x), x, 0, 9)
+ %image% TugasAplikom6Kholisha25030630092-061.png
+% // latex: \sin x=\frac{x^9}{362880}-\frac{x^7}{5040}+\frac{x^5}{120}-\frac{x^  3}{6}+x
+>p1 &= taylor(sin(x),x,0,1); p3 &= taylor(sin(x),x,0,3); p5 &= taylor(sin(x),x,0,5);
+>plot2d(["sin(x)", &p1, &p3, &p5], -pi, pi, c=-2, d=2, color=[black,blue,green,red]):
+ %image% TugasAplikom6Kholisha25030630092-062.png
+% Penjelasan hasil:
+% Semakin tinggi derajat polinomial Taylor yang diambil ($n=1, 3, 5$), kurva hampiran semakin
+% berimpit dengan kurva $\sin(x)$ asli pada interval yang semakin lebar di sekitar $x = 0$.
+% 
+% 
+% ==============================================================================
+% 7. FUNGSI MULTIVARIABEL
+% ==============================================================================
+% 
+% ** 7.1 Uraian Materi (Teori)
+% 
+% 1. Definisi: Fungsi dua variabel $z = f(x, y)$ memetakan setiap pasangan terurut bilangan riil
+%    $(x, y)$ dalam daerah asal $D \subseteq \mathbb{R}^2$ ke sebuah bilangan riil tunggal $z$.
+%    Grafik fungsi $f$ merupakan permukaan (surface) di ruang dimensi tiga ($\mathbb{R}^3$).
+% 2. Turunan Parsial: Jika $z = f(x, y)$, maka turunan parsial terhadap $x$ ($f_x$ atau $\frac{\partial z}{\partial x}$)
+%    diperoleh dengan menganggap $y$ sebagai konstanta dan menurunkan terhadap $x$:
+%    $f_x(x, y) = \lim_{h \to 0} \frac{f(x+h, y) - f(x, y)}{h}$.
+%    Demikian pula turunan parsial terhadap $y$ ($f_y$ atau $\frac{\partial z}{\partial y}$) diperoleh
+%    dengan menganggap $x$ sebagai konstanta.
+% 3. Integral Lipat Dua: Integral lipat dua dari $f(x, y)$ atas daerah persegi panjang
+%    $R = [a, b] \times [c, d]$ dihitung menggunakan integral berulang (Teorema Fubini):
+%    $\iint_R f(x, y) \, dA = \int_a^b \int_c^d f(x, y) \, dy \, dx = \int_c^d \int_a^b f(x, y) \, dx \, dy$.
+%    Jika $f(x, y) \ge 0$, integral lipat dua ini menyatakan volume benda pejal di bawah permukaan
+%    $z = f(x, y)$ dan di atas bidang-$xy$.
+% 
+% ** 7.2 Grafik 3D, Turunan Parsial, dan Integral Lipat Dua di EMT
+% 
+% Soal 7.1 (Visualisasi Permukaan 3D & Plot Kontur):
+% Diberikan fungsi dua variabel $f(x, y) = \sin(x)\cos(y)$ dan paraboloida hiperbolik (pelana)
+% $g(x, y) = x^2 - y^2$. Gambarkan grafik permukaannya dalam 3D.
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,>hue,grid=30):
+ %image% TugasAplikom6Kholisha25030630092-063.png
+>plot3d("x^2 - y^2",-2,2,-2,2,>hue,>contour,grid=30):
+ %image% TugasAplikom6Kholisha25030630092-064.png
+% Penjelasan hasil:
+% Perintah `plot3d` memvisualisasikan permukaan 3D dari fungsi dua variabel, di mana opsi `>hue`
+% memberikan pewarnaan berdasarkan ketinggian $z$ dan `>contour` menampilkan garis-garis ketinggian.
+% 
+% Soal 7.2 (Turunan Parsial Tingkat Pertama dan Kedua):
+% Tentukan semua turunan parsial tingkat pertama ($f_x, f_y$) dan tingkat kedua
+% ($f_{xx}, f_{yy}, f_{xy}, f_{yx}$) dari fungsi $f(x, y) = x^3 y^2 + e^{xy} \sin(y)$.
+>function f7(x,y) &= x^3*y^2 + exp(x*y)*sin(y);
+>fx &= diff(f7(x,y), x); $'f_x = fx
+ %image% TugasAplikom6Kholisha25030630092-065.png
+% // latex: {\it f\_\_x}=y\,e^{x\,y}\,\sin y+3\,x^2\,y^2
+>fy &= diff(f7(x,y), y); $'f_y = fy
+ %image% TugasAplikom6Kholisha25030630092-066.png
+% // latex: {\it f\_\_y}=x\,e^{x\,y}\,\sin y+e^{x\,y}\,\cos y+2\,x^3\,y
+>fxx &= diff(fx, x); $'f_xx = fxx
+ %image% TugasAplikom6Kholisha25030630092-067.png
+% // latex: {\it f\_\_xx}=y^2\,e^{x\,y}\,\sin y+6\,x\,y^2
+>fyy &= diff(fy, y); $'f_yy = fyy
+ %image% TugasAplikom6Kholisha25030630092-068.png
+% // latex: {\it f\_\_yy}=x^2\,e^{x\,y}\,\sin y-e^{x\,y}\,\sin y+2\,x\,e^{x\,y}  \,\cos y+2\,x^3
+>fxy &= diff(fx, y); $'f_xy = fxy
+ %image% TugasAplikom6Kholisha25030630092-069.png
+% // latex: {\it f\_\_xy}=x\,y\,e^{x\,y}\,\sin y+e^{x\,y}\,\sin y+y\,e^{x\,y}\,  \cos y+6\,x^2\,y
+>fyx &= diff(fy, x); $'f_yx = fyx
+ %image% TugasAplikom6Kholisha25030630092-070.png
+% // latex: {\it f\_\_yx}=x\,y\,e^{x\,y}\,\sin y+e^{x\,y}\,\sin y+y\,e^{x\,y}\,  \cos y+6\,x^2\,y
+% Penjelasan hasil:
+% Terlihat bahwa $f_{xy} = f_{yx}$, yang membuktikan berlakunya Teorema Clairaut mengenai
+% kesamaan turunan parsial campuran untuk fungsi yang kontinu turunan keduanya.
+% 
+% Soal 7.3 (Aplikasi Integral Lipat Dua - Volume di Bawah Permukaan):
+% Hitunglah volume benda pejal yang terletak di bawah permukaan paraboloida
+% $z = 16 - x^2 - 2y^2$ dan di atas daerah persegi panjang $R = [0, 2] \times [0, 2]$.
+>function z7(x,y) &= 16 - x^2 - 2*y^2;
+>$showev('integrate('integrate(z7(x,y), y, 0, 2), x, 0, 2))
+ %image% TugasAplikom6Kholisha25030630092-071.png
+% // latex: \int_{0}^{2}{\int_{0}^{2}{-2\,y^2-x^2+16\;dy}\;dx}=48
+>plot3d("16 - x^2 - 2*y^2",0,2,0,2,zmin=0,>hue,grid=25):
+ %image% TugasAplikom6Kholisha25030630092-072.png
+% Penjelasan hasil:
+% Dengan integral berulang, pertama diintegralkan terhadap $y$ dari $0$ hingga $2$ menghasilkan
+% $\int_0^2 (16 - x^2 - 2y^2) dy = \frac{80}{3} - 2x^2$, kemudian diintegralkan terhadap $x$
+% dari $0$ hingga $2$ menghasilkan volume eksak sebesar $48$ satuan volume.
+% 
+% Soal 7.4 (Aplikasi Ekstrem Fungsi Dua Variabel):
+% Tentukan titik stasioner dari fungsi $h(x, y) = x^2 + y^2 - 4x - 6y + 15$ dan tentukan
+% nilai minimumnya.
+>function h7(x,y) &= x^2 + y^2 - 4*x - 6*y + 15;
+>sol7 &= solve([diff(h7(x,y),x)=0, diff(h7(x,y),y)=0], [x,y]); $sol7
+ %image% TugasAplikom6Kholisha25030630092-073.png
+% // latex: \left[ \left[ x=2 , y=3 \right]  \right] 
+>$h7(2, 3)
+ %image% TugasAplikom6Kholisha25030630092-074.png
+% // latex: 2
+% Penjelasan hasil:
+% Sistem persamaan $h_x = 2x - 4 = 0$ dan $h_y = 2y - 6 = 0$ menghasilkan titik kritis $(2, 3)$.
+% Karena turunan keduanya $h_{xx} = 2 > 0$ dan diskriminan $D = h_{xx}h_{yy} - h_{xy}^2 = 4 > 0$,
+% maka $(2, 3)$ adalah titik minimum lokal (sekaligus global) dengan nilai minimum $h(2, 3) = 2$.
+>              

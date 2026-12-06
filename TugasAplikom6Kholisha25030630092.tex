@@ -1,0 +1,1114 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{KALKULUS DENGAN EULER MATH TOOLBOX (EMT)}
+\begin{eulercomment}
+Nama  : KHOLISHA AL MAGHFIROH\\
+NIM   : 25030630092 \\
+Kelas : Matematika F
+
+==============================================================================
+1. FUNGSI (ALJABAR, TRIGONOMETRI, EKSPONENSIAL, LOGARITMA, KOMPOSISI)
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{1.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Dalam kalkulus, sebuah fungsi \textdollar{}f\textdollar{} adalah suatu aturan korespondensi
+yang menghubungkan setiap objek \textdollar{}x\textdollar{} dalam satu himpunan (yang disebut
+daerah asal atau domain, \textdollar{}D\_f\textdollar{}) dengan sebuah nilai tunggal \textdollar{}f(x)\textdollar{}
+dari suatu himpunan kedua (daerah kawan/kodomain), di mana himpunan
+semua nilai yang diperoleh disebut daerah hasil (range, \textdollar{}R\_f\textdollar{}).
+
+Beberapa jenis fungsi elementer yang utama meliputi: 1. Fungsi
+Aljabar: Fungsi yang dibentuk menggunakan operasi aljabar
+(penjumlahan,    pengurangan, perkalian, pembagian, dan penarikan
+akar), seperti fungsi    polinomial \textdollar{}P(x) = a\_n x\textasciicircum{}n + \textbackslash{}dots + a\_0\textdollar{} dan
+fungsi rasional \textdollar{}R(x) = P(x)/Q(x)\textdollar{}. 2. Fungsi Trigonometri: Fungsi
+yang mengaitkan sudut dengan perbandingan sisi    segitiga siku-siku
+atau koordinat pada lingkaran satuan, seperti \textdollar{}\textbackslash{}sin(x)\textdollar{},    \textdollar{}\textbackslash{}cos(x)\textdollar{},
+dan \textdollar{}\textbackslash{}tan(x)\textdollar{}. Fungsi ini bersifat periodik. 3. Fungsi Eksponensial:
+Fungsi berbentuk \textdollar{}f(x) = a\textasciicircum{}x\textdollar{} dengan basis \textdollar{}a \textgreater{} 0, a \textbackslash{}neq 1\textdollar{}.    Basis
+yang paling sering digunakan dalam kalkulus adalah bilangan Euler \textdollar{}e
+\textbackslash{}approx 2.71828\textdollar{}. 4. Fungsi Logaritma: Invers dari fungsi
+eksponensial, berbentuk \textdollar{}f(x) = \textbackslash{}log\_a(x)\textdollar{}    untuk \textdollar{}x \textgreater{} 0\textdollar{}. Logaritma
+natural ditulis sebagai \textdollar{}\textbackslash{}ln(x) = \textbackslash{}log\_e(x)\textdollar{} (di Maxima/EMT    ditulis
+sebagai `log(x)`). 5. Komposisi Fungsi: Diberikan dua fungsi \textdollar{}f\textdollar{} dan
+\textdollar{}g\textdollar{}, fungsi komposisi \textdollar{}(f \textbackslash{}circ g)(x)\textdollar{}    didefinisikan sebagai \textdollar{}(f
+\textbackslash{}circ g)(x) = f(g(x))\textdollar{}.
+
+\end{eulercomment}
+\eulersubheading{1.2 Mendefinisikan dan Memplot Fungsi di EMT}
+\begin{eulercomment}
+Terdapat beberapa cara mendefinisikan fungsi pada EMT: - `function
+nama(x) := rumus` (untuk fungsi numerik), - `function nama(x) \&=
+rumus` (untuk fungsi simbolik yang juga bisa dievaluasi numerik), -
+`function nama(x) \&\&= rumus` (untuk fungsi simbolik murni), - Fungsi
+sebagai blok program EMT (`function ... endfunction`).
+
+Contoh 1: Fungsi gabungan aljabar, eksponensial, dan trigonometri:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f(x)=2x^2+e^{\sin(x)}.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function f(x) := 2*x^2+exp(sin(x)) // Mendefinisikan fungsi numerik f(x)
+>f(0), f(1), f(pi) // Evaluasi nilai fungsi pada x=0, x=1, dan x=pi
+\end{eulerprompt}
+\begin{euleroutput}
+  1
+  4.31977682472
+  20.7392088022
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan hasil:
+Untuk x=0, f(0) = 2(0)\textasciicircum{}2 + e\textasciicircum{}0 = 1. Untuk x=1, hasilnya desimal 4.31978,
+dan untuk x=pi, karena sin(pi)=0, maka f(pi) = 2(pi)\textasciicircum{}2 + 1 = 20.73921.
+\end{eulercomment}
+\begin{eulerprompt}
+>aspect(1.5); plot2d("f(x)",-3,3): // Memplot kurva fungsi f(x) pada interval [-3, 3]
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-002.png}
+\begin{eulercomment}
+Contoh 2: Fungsi rasional dengan bentuk akar:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+g(x)=\frac{\sqrt{x^2-3x}}{x+1}.
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>function g(x) := sqrt(x^2-3*x)/(x+1)
+>g(3), g(0)
+\end{eulerprompt}
+\begin{euleroutput}
+  0
+  0
+\end{euleroutput}
+\begin{eulercomment}
+Penjelasan hasil:
+Domain riil fungsi g(x) mensyaratkan x\textasciicircum{}2 - 3x \textgreater{}= 0 dan x != -1, yaitu x \textless{}= 0 atau x \textgreater{}= 3.
+Oleh karena itu pada x=3 dan x=0 nilainya 0, sedangkan pada x=1 akan menghasilkan error
+karena akar bilangan negatif (bilangan kompleks).
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("g(x)",-5,6): // Memplot kurva g(x); terlihat celah kosong pada interval (0, 3)
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-003.png}
+\begin{eulercomment}
+Contoh 3: Komposisi Fungsi dan Visualisasinya
+\end{eulercomment}
+\begin{eulerprompt}
+>function h(x) := f(g(x)) // Komposisi h(x) = f(g(x))
+>function u(x) := g(f(x)) // Komposisi u(x) = g(f(x))
+>h(5), u(5)
+\end{eulerprompt}
+\begin{euleroutput}
+  2.20920171961
+  0.950898070639
+\end{euleroutput}
+\begin{eulercomment}
+Memplot kurva f(x), g(x), h(x), dan u(x) dalam satu bidang koordinat:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["f(x)","g(x)","h(x)","u(x)"],-4,5,color=[black,blue,red,green],ylim=[-2,15]):
+\end{eulerprompt}
+\begin{euleroutput}
+  Argument ylim not in parameter list of function plot2d.
+  
+  Parameters:
+  xv, yv, btest, a, b, c, d, xmin, xmax, r, n, logplot, grid,  ..
+  frame, framecolor, square, color, thickness, style, auto,  ..
+  add, user, delta, points, addpoints, pointstyle, bar, histogram,  ..
+  distribution, even, steps, own, adaptive, hue, level, contour,  ..
+  nc, filled, fillcolor, outline, title, xl, yl, maps, contourcolor,  ..
+  contourwidth, ticks, margin, clipping, cx, cy, insimg, spectral,  ..
+  cgrid, vertical, smaller, dl, niveau, levels
+  
+  Error in:
+  ... ],-4,5,color=[black,blue,red,green],ylim=[-2,15]): ...
+                                                       ^
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{1.3 Contoh Soal Tambahan dari Buku Kalkulus (Purcell / Stewart)}
+\begin{eulercomment}
+Soal 1.1:
+Diberikan fungsi \textdollar{}f(x) = \textbackslash{}ln(x\textasciicircum{}2 + 1)\textdollar{} dan \textdollar{}g(x) = \textbackslash{}sqrt\{x - 2\}\textdollar{}.
+Tentukan rumus eksak dan grafik dari komposisi \textdollar{}(f \textbackslash{}circ g)(x)\textdollar{} serta tentukan
+nilai dari \textdollar{}(f \textbackslash{}circ g)(6)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f1(x) &= log(x^2+1);
+>function g1(x) &= sqrt(x-2);
+>function fog1(x) &= f1(g1(x)); $'fog(x) = fog1(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it fog}\left(x\right)=\log \left(x-1\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$fog1(6), $float(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\log 5
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+1.6094379124341
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["f1(x)","g1(x)","fog1(x)"],2,10,color=[blue,green,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-007.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Komposisi f(g(x)) menghasilkan ln((sqrt(x-2))\textasciicircum{}2 + 1) = ln(x - 1) dengan domain x \textgreater{}= 2.
+Pada x = 6, nilai eksaknya adalah ln(5) atau sekitar 1.60944.
+
+Soal 1.2:
+Sebuah fungsi sepotong-sepotong (piecewise) didefinisikan sebagai:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+p(x) = \begin{cases} x^2 - 1 & \text{untuk } x < 1 \\ 2\cos(\pi x) & \text{untuk } x \ge 1 \end{cases}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Hitung nilai \textdollar{}p(-2)\textdollar{}, \textdollar{}p(1)\textdollar{}, \textdollar{}p(2)\textdollar{}, dan gambarkan grafiknya pada \textdollar{}[-3, 3]\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function map p(x) ...
+\end{eulerprompt}
+\begin{eulerudf}
+    if x < 1 then return x^2 - 1
+    else return 2*cos(pi*x)
+    endif;
+  endfunction
+\end{eulerudf}
+\begin{eulerprompt}
+>p(-2), p(1), p(2)
+\end{eulerprompt}
+\begin{euleroutput}
+  3
+  -2
+  2
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("p(x)",-3,3):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-008.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Kata kunci `map` memungkinkan fungsi menerima input vektor untuk keperluan plotting.
+Terlihat pada grafik terjadi diskontinuitas lompat pada x = 1 (dari nilai 0 melompat ke -2).
+
+
+==============================================================================
+2. LIMIT FUNGSI
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{2.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Secara intuitif, \textdollar{}\textbackslash{}lim\_\{x \textbackslash{}to c\} f(x) = L\textdollar{} berarti bahwa nilai \textdollar{}f(x)\textdollar{} dapat dibuat
+sedekat mungkin ke \textdollar{}L\textdollar{} dengan cara mengambil \textdollar{}x\textdollar{} cukup dekat ke \textdollar{}c\textdollar{} (tetapi \textdollar{}x \textbackslash{}neq c\textdollar{}).
+
+- Limit Kiri: \textdollar{}\textbackslash{}lim\_\{x \textbackslash{}to c\textasciicircum{}-\} f(x) = L\_1\textdollar{} (pendekatan dari nilai \textdollar{}x \textless{} c\textdollar{}).
+- Limit Kanan: \textdollar{}\textbackslash{}lim\_\{x \textbackslash{}to c\textasciicircum{}+\} f(x) = L\_2\textdollar{} (pendekatan dari nilai \textdollar{}x \textgreater{} c\textdollar{}).
+- Teorema Eksistensi Limit: \textdollar{}\textbackslash{}lim\_\{x \textbackslash{}to c\} f(x) = L\textdollar{} jika dan hanya jika
+\end{eulercomment}
+\begin{eulerttcomment}
+  $\(\backslash\)lim_\{x \(\backslash\)to c^-\} f(x) = L$ dan $\(\backslash\)lim_\{x \(\backslash\)to c^+\} f(x) = L$.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+Di EMT/Maxima, perintah `limit(ekspresi, variabel, titik, arah)` digunakan untuk
+menghitung limit secara simbolik, dengan opsi arah `plus` (kanan) atau `minus` (kiri).
+
+\end{eulercomment}
+\eulersubheading{2.2 Perhitungan Limit dan Visualisasinya}
+\begin{eulercomment}
+Melengkapi grafik dari contoh-contoh limit pada modul:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(((x/8)^(1/3)-1)/(x-8),x,8))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 8}{\frac{\frac{x^{\frac{1}{3}}}{2}-1}{x-8}}=
+ \frac{1}{24}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("((x/8)^(1/3)-1)/(x-8)",0,16); plot2d(8,1/24,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-010.png}
+\begin{eulercomment}
+Penjelasan: Fungsi memiliki lubang (diskontinuitas dapat dihapus) di (8, 1/24).
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(1/(2*x-1),x,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{1}{2\,x-1}}=-1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("1/(2*x-1)",-2,2,c=-10,d=10); plot2d(0,-1,>points,style="o#",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-012.png}
+\begin{eulercomment}
+Penjelasan: Fungsi kontinu di x=0 dengan nilai -1, namun memiliki asimtot tegak di x=1/2.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((x^2-3*x-10)/(x-5),x,5))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 5}{\frac{x^2-3\,x-10}{x-5}}=7
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(x^2-3*x-10)/(x-5)",0,8); plot2d(5,7,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-014.png}
+\begin{eulercomment}
+Penjelasan: Setelah difaktorkan menjadi (x-5)(x+2)/(x-5), limitnya menuju 5+2 = 7.
+
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(sqrt(x^2+x)-x,x,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow \infty }{\sqrt{x^2+x}-x}=\frac{1}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("sqrt(x^2+x)-x",0,50); plot2d("0.5",0,50,color=red,>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-016.png}
+\begin{eulercomment}
+Penjelasan: Kurva mendekati garis asimtot datar y = 1/2 saat x menuju tak hingga.
+
+Limit Kiri dan Limit Kanan pada fungsi nilai mutlak:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit(abs(x-1)/(x-1),x,1,minus))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\uparrow 1}{\frac{\left| x-1\right| }{x-1}}=-1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit(abs(x-1)/(x-1),x,1,plus))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\downarrow 1}{\frac{\left| x-1\right| }{x-1}}=1
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("abs(x-1)/(x-1)",-2,4,c=-2,d=2); ...
+>plot2d(1,-1,>points,style="ow",>add); plot2d(1,1,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-019.png}
+\begin{eulerprompt}
+> 
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan hasil:
+Limit kiri di x=1 adalah -1, sedangkan limit kanan di x=1 adalah 1. Karena limit kiri
+tidak sama dengan limit kanan, maka limit dua arah di x=1 tidak ada (`und`).
+
+Limit Trigonometri dan Eksponensial Penting:
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((1-cos(x))/x,x,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{1-\cos x}{x}}=0
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(1-cos(x))/x",-pi,pi); plot2d(0,0,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-021.png}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((1+x)^(1/x),x,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\left(x+1\right)^{\frac{1}{x}}}=e
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(1+x)^(1/x)",-0.5,2); plot2d(0,E,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-023.png}
+\begin{eulercomment}
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((E^x-E^2)/(x-2),x,2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 2}{\frac{e^{x}-e^2}{x-2}}=e^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(E^x-E^2)/(x-2)",0,4); plot2d(2,E^2,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-025.png}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{2.3 Contoh Soal Tambahan dari Buku Kalkulus}
+\begin{eulercomment}
+Soal 2.1 (Limit Trigonometri):
+Hitunglah nilai eksak dari \textdollar{}\textbackslash{}lim\_\{x \textbackslash{}to 0\} \textbackslash{}frac\{\textbackslash{}tan(3x) - \textbackslash{}sin(3x)\}\{x\textasciicircum{}3\}\textdollar{} dan
+konfirmasi hasilnya menggunakan grafik.
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((tan(3*x)-sin(3*x))/x^3,x,0))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow 0}{\frac{\tan \left(3\,x\right)-\sin \left(3\,x
+ \right)}{x^3}}=\frac{27}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(tan(3*x)-sin(3*x))/x^3",-0.4,0.4); plot2d(0,27/2,>points,style="ow",>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-027.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Menggunakan identitas trigonometri atau deret Taylor, limit tersebut bernilai eksak 27/2 = 13.5,
+yang terkonfirmasi oleh puncak kurva yang menuju titik berlubang (0, 13.5).
+
+Soal 2.2 (Limit Tak Hingga Fungsi Rasional):
+Tentukan asimtot datar dari fungsi \textdollar{}f(x) = \textbackslash{}frac\{4x\textasciicircum{}3 - 2x + 1\}\{2x\textasciicircum{}3 + 5x\textasciicircum{}2 - 7\}\textdollar{}
+dengan menghitung limitnya di \textdollar{}+\textbackslash{}infty\textdollar{} dan \textdollar{}-\textbackslash{}infty\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((4*x^3-2*x+1)/(2*x^3+5*x^2-7),x,inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow \infty }{\frac{4\,x^3-2\,x+1}{2\,x^3+5\,x^2-7}}=
+ 2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('limit((4*x^3-2*x+1)/(2*x^3+5*x^2-7),x,minf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{x\rightarrow  -\infty }{\frac{4\,x^3-2\,x+1}{2\,x^3+5\,x^2-7}
+ }=2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d("(4*x^3-2*x+1)/(2*x^3+5*x^2-7)",-20,20,c=-5,d=8); ...
+>plot2d("2",-20,20,color=red,>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-030.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Karena derajat pembilang dan penyebut sama (berderajat 3), limit di \textdollar{}+\textbackslash{}infty\textdollar{} maupun \textdollar{}-\textbackslash{}infty\textdollar{}
+adalah rasio koefisien pangkat tertingginya, yaitu 4/2 = 2 (garis merah putus-putus/solid).
+
+
+==============================================================================
+3. TURUNAN FUNGSI
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{3.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Turunan pertama fungsi \textdollar{}f\textdollar{} terhadap \textdollar{}x\textdollar{}, ditulis \textdollar{}f'(x)\textdollar{} atau \textdollar{}\textbackslash{}frac\{df\}\{dx\}\textdollar{},
+didefinisikan sebagai limit dari hasil bagi selisih:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+asalkan limit tersebut ada. Secara geometris, \textdollar{}f'(c)\textdollar{} menyatakan kemiringan (gradien)
+garis singgung kurva \textdollar{}y = f(x)\textdollar{} di titik \textdollar{}(c, f(c))\textdollar{}.
+
+Sifat-sifat Utama Turunan (Aturan Diferensiasi):
+1. Aturan Konstanta \& Pangkat: \textdollar{}\textbackslash{}frac\{d\}\{dx\}(c) = 0\textdollar{} dan \textdollar{}\textbackslash{}frac\{d\}\{dx\}(x\textasciicircum{}n) = nx\textasciicircum{}\{n-1\}\textdollar{}.
+2. Aturan Kelipatan \& Jumlah: \textdollar{}(cf)' = cf'\textdollar{} dan \textdollar{}(f \textbackslash{}pm g)' = f' \textbackslash{}pm g'\textdollar{}.
+3. Aturan Hasil Kali (Product Rule): \textdollar{}(f \textbackslash{}cdot g)' = f'g + fg'\textdollar{}.
+4. Aturan Hasil Bagi (Quotient Rule): \textdollar{}(f / g)' = \textbackslash{}frac\{f'g - fg'\}\{g\textasciicircum{}2\}\textdollar{}.
+5. Aturan Rantai (Chain Rule): \textdollar{}(f(g(x)))' = f'(g(x)) \textbackslash{}cdot g'(x)\textdollar{}.
+
+\end{eulercomment}
+\eulersubheading{3.2 Pembuktian Rumus Turunan Melalui Definisi Limit (Menjawab Pertanyaan Modul)}
+\begin{eulercomment}
+1. Mengapa \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}frac\{(x+h)\textasciicircum{}n - x\textasciicircum{}n\}\{h\} = n x\textasciicircum{}\{n-1\}\textdollar{}?
+Penjelasan: Berdasarkan Teorema Binomial, \textdollar{}(x+h)\textasciicircum{}n = x\textasciicircum{}n + n x\textasciicircum{}\{n-1\}h + \textbackslash{}frac\{n(n-1)\}\{2\}x\textasciicircum{}\{n-2\}h\textasciicircum{}2 + \textbackslash{}dots + h\textasciicircum{}n\textdollar{}.
+Jika dikurangi \textdollar{}x\textasciicircum{}n\textdollar{} dan dibagi \textdollar{}h\textdollar{}, tersisa \textdollar{}n x\textasciicircum{}\{n-1\} + h \textbackslash{}left[\textbackslash{}frac\{n(n-1)\}\{2\}x\textasciicircum{}\{n-2\} + \textbackslash{}dots + h\textasciicircum{}\{n-1\}\textbackslash{}right]\textdollar{}.
+Saat \textdollar{}h \textbackslash{}to 0\textdollar{}, semua suku yang memuat faktor \textdollar{}h\textdollar{} menjadi 0, sehingga tersisa \textdollar{}n x\textasciicircum{}\{n-1\}\textdollar{}.
+
+2. Mengapa \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}frac\{\textbackslash{}sin(x+h) - \textbackslash{}sin(x)\}\{h\} = \textbackslash{}cos(x)\textdollar{}?
+Penjelasan: Menggunakan identitas \textdollar{}\textbackslash{}sin(x+h) = \textbackslash{}sin(x)\textbackslash{}cos(h) + \textbackslash{}cos(x)\textbackslash{}sin(h)\textdollar{}, maka:
+\textdollar{}\textbackslash{}frac\{\textbackslash{}sin(x)(\textbackslash{}cos(h)-1) + \textbackslash{}cos(x)\textbackslash{}sin(h)\}\{h\} = \textbackslash{}sin(x)\textbackslash{}frac\{\textbackslash{}cos(h)-1\}\{h\} + \textbackslash{}cos(x)\textbackslash{}frac\{\textbackslash{}sin(h)\}\{h\}\textdollar{}.
+Karena \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\}\textbackslash{}frac\{\textbackslash{}cos(h)-1\}\{h\} = 0\textdollar{} dan \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\}\textbackslash{}frac\{\textbackslash{}sin(h)\}\{h\} = 1\textdollar{},
+maka hasilnya adalah \textdollar{}\textbackslash{}sin(x)(0) + \textbackslash{}cos(x)(1) = \textbackslash{}cos(x)\textdollar{}.
+
+3. Mengapa \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}frac\{\textbackslash{}ln(x+h) - \textbackslash{}ln(x)\}\{h\} = \textbackslash{}frac\{1\}\{x\}\textdollar{}?
+Penjelasan: Menggunakan sifat logaritma \textdollar{}\textbackslash{}ln(x+h) - \textbackslash{}ln(x) = \textbackslash{}ln\textbackslash{}left(\textbackslash{}frac\{x+h\}\{x\}\textbackslash{}right) = \textbackslash{}ln\textbackslash{}left(1 + \textbackslash{}frac\{h\}\{x\}\textbackslash{}right)\textdollar{}.
+Bentuk limit menjadi \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}frac\{1\}\{h\}\textbackslash{}ln\textbackslash{}left(1 + \textbackslash{}frac\{h\}\{x\}\textbackslash{}right) = \textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}ln\textbackslash{}left[\textbackslash{}left(1 + \textbackslash{}frac\{h\}\{x\}\textbackslash{}right)\textasciicircum{}\{1/h\}\textbackslash{}right]\textdollar{}.
+Misalkan \textdollar{}u = h/x\textdollar{}, saat \textdollar{}h \textbackslash{}to 0\textdollar{} maka \textdollar{}u \textbackslash{}to 0\textdollar{}, sehingga \textdollar{}\textbackslash{}ln\textbackslash{}left[\textbackslash{}lim\_\{u \textbackslash{}to 0\} (1+u)\textasciicircum{}\{\textbackslash{}frac\{1\}\{ux\}\}\textbackslash{}right] = \textbackslash{}ln(e\textasciicircum{}\{1/x\}) = \textbackslash{}frac\{1\}\{x\}\textdollar{}.
+
+4. Mengapa untuk \textdollar{}f(x) = x\textasciicircum{}x\textdollar{} (\textdollar{}x\textgreater{}0\textdollar{}), \textdollar{}f'(x) = x\textasciicircum{}x(\textbackslash{}ln(x)+1)\textdollar{}?
+Penjelasan: Tulis \textdollar{}y = x\textasciicircum{}x \textbackslash{}implies \textbackslash{}ln(y) = x\textbackslash{}ln(x)\textdollar{}. Turunkan kedua ruas secara implisit
+terhadap \textdollar{}x\textdollar{}: \textdollar{}\textbackslash{}frac\{1\}\{y\}\textbackslash{}frac\{dy\}\{dx\} = 1 \textbackslash{}cdot \textbackslash{}ln(x) + x \textbackslash{}cdot \textbackslash{}frac\{1\}\{x\} = \textbackslash{}ln(x) + 1\textdollar{}.
+Kalikan kedua ruas dengan \textdollar{}y = x\textasciicircum{}x\textdollar{}, diperoleh \textdollar{}\textbackslash{}frac\{dy\}\{dx\} = x\textasciicircum{}x(\textbackslash{}ln(x) + 1)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d("x^x",0.01,2): // Plot kurva y = x^x
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-031.png}
+\begin{eulercomment}
+5. Mengapa \textdollar{}\textbackslash{}lim\_\{h \textbackslash{}to 0\} \textbackslash{}frac\{\textbackslash{}tan(x+h) - \textbackslash{}tan(x)\}\{h\} = \textbackslash{}frac\{1\}\{\textbackslash{}cos\textasciicircum{}2(x)\} = \textbackslash{}sec\textasciicircum{}2(x)\textdollar{}?
+Penjelasan: Dengan identitas \textdollar{}\textbackslash{}tan(x+h) - \textbackslash{}tan(x) = \textbackslash{}frac\{\textbackslash{}sin(x+h-x)\}\{\textbackslash{}cos(x+h)\textbackslash{}cos(x)\} = \textbackslash{}frac\{\textbackslash{}sin(h)\}\{\textbackslash{}cos(x+h)\textbackslash{}cos(x)\}\textdollar{}.
+Saat dibagi \textdollar{}h\textdollar{} dan diambil \textdollar{}h \textbackslash{}to 0\textdollar{}, \textdollar{}\textbackslash{}frac\{\textbackslash{}sin(h)\}\{h\} \textbackslash{}to 1\textdollar{} dan \textdollar{}\textbackslash{}cos(x+h) \textbackslash{}to \textbackslash{}cos(x)\textdollar{},
+menghasilkan \textdollar{}\textbackslash{}frac\{1\}\{\textbackslash{}cos\textasciicircum{}2(x)\}\textdollar{}.
+
+6. Apa perbedaan perintah `diff(f, x)` dan `diffc(f, x)` di EMT?
+Penjelasan: `diff(f, x)` menghitung turunan pertama secara numerik menggunakan metode
+beda pusat (central difference) standar, sedangkan `diffc(f, x)` menggunakan metode
+step kompleks (complex-step derivative approximation) yang jauh lebih akurat karena
+terhindar dari galat pembatalan (subtractive cancellation) pada aritmetika floating-point.
+
+\end{eulercomment}
+\eulersubheading{3.3 Contoh Soal Tambahan dari Buku Kalkulus (Aplikasi Turunan & Ekstrem Lokal)}
+\begin{eulercomment}
+Soal 3.1 (Aturan Rantai \& Hasil Bagi):
+Tentukan turunan pertama dari fungsi \textdollar{}f(x) = \textbackslash{}frac\{e\textasciicircum{}\{2x\}\}\{\textbackslash{}sin(x) + 2\}\textdollar{} menggunakan
+perintah `diff` di Maxima, lalu gambarkan kurva fungsi dan turunannya pada \textdollar{}[-2, 2]\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function g3(x) &= exp(2*x)/(sin(x)+2);
+>function dg3(x) &= diff(g3(x),x); $'dg3(x) = factor(dg3(x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it dg_3}\left(x\right)=\frac{e^{2\,x}\,\left(2\,\sin x-\cos x+4
+ \right)}{\left(\sin x+2\right)^2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["g3(x)","dg3(x)"],-2,2,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-033.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Dengan aturan hasil bagi, diperoleh \textdollar{}g'(x) = \textbackslash{}frac\{e\textasciicircum{}\{2x\}(2\textbackslash{}sin(x) - \textbackslash{}cos(x) + 4)\}\{(\textbackslash{}sin(x)+2)\textasciicircum{}2\}\textdollar{}.
+Pada grafik, kurva merah (turunan) selalu bernilai positif pada [-2, 2], yang menunjukkan
+bahwa kurva biru (fungsi asli) selalu monoton naik pada interval tersebut.
+
+Soal 3.2 (Optimasi / Garis Singgung \& Titik Stasioner):
+Tentukan titik maksimum lokal dan minimum lokal dari fungsi polinomial
+\textdollar{}P(x) = x\textasciicircum{}3 - 3x\textasciicircum{}2 - 9x + 5\textdollar{} pada interval \textdollar{}[-2, 4]\textdollar{}, serta persamaan garis singgungnya di \textdollar{}x = 1\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function P(x) &= x^3 - 3*x^2 - 9*x + 5;
+>function dP(x) &= diff(P(x),x); $'dP(x) = dP(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it dP}\left(x\right)=3\,x^2-6\,x-9
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>titikkritis &= solve(dP(x)=0, x); $titikkritis
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=3 , x=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>P(-1), P(3) // Nilai fungsi di titik-titik kritis
+\end{eulerprompt}
+\begin{euleroutput}
+  10
+  -22
+\end{euleroutput}
+\begin{eulerprompt}
+>msinggung &= dP(1); y1 &= P(1);
+>function gsinggung(x) &= y1 + msinggung*(x - 1); $'ysinggung = gsinggung(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it ysinggung}=-12\,\left(x-1\right)-6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["P(x)","dP(x)","gsinggung(x)"],-2.5,4.5,color=[blue,red,green]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-037.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Turunan \textdollar{}P'(x) = 3x\textasciicircum{}2 - 6x - 9 = 0\textdollar{} menghasilkan titik kritis di \textdollar{}x = -1\textdollar{} (maksimum lokal dengan
+nilai \textdollar{}P(-1) = 10\textdollar{}) dan \textdollar{}x = 3\textdollar{} (minimum lokal dengan nilai \textdollar{}P(3) = -22\textdollar{}).
+Garis singgung di \textdollar{}x = 1\textdollar{} memiliki gradien \textdollar{}m = P'(1) = -12\textdollar{} dengan persamaan \textdollar{}y = 6 - 12x\textdollar{} (garis hijau).
+
+
+==============================================================================
+4. INTEGRAL TAK TENTU
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{4.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Fungsi \textdollar{}F(x)\textdollar{} disebut antiturunan (anti-derivatif) dari \textdollar{}f(x)\textdollar{} pada suatu interval \textdollar{}I\textdollar{}
+jika \textdollar{}F'(x) = f(x)\textdollar{} untuk semua \textdollar{}x \textbackslash{}in I\textdollar{}. Himpunan semua antiturunan dari \textdollar{}f(x)\textdollar{} disebut
+Integral Tak Tentu, dinotasikan dengan:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int f(x) \, dx = F(x) + C
+\]
+\end{eulerformula}
+\begin{eulercomment}
+dengan \textdollar{}C\textdollar{} adalah konstanta integrasi sebarang.
+
+Rumus-rumus Dasar Integral Tak Tentu:
+1. \textdollar{}\textbackslash{}int x\textasciicircum{}n \textbackslash{}, dx = \textbackslash{}frac\{x\textasciicircum{}\{n+1\}\}\{n+1\} + C \textbackslash{}quad (n \textbackslash{}neq -1)\textdollar{}
+2. \textdollar{}\textbackslash{}int \textbackslash{}frac\{1\}\{x\} \textbackslash{}, dx = \textbackslash{}ln\textbar{}x\textbar{} + C\textdollar{}
+3. \textdollar{}\textbackslash{}int e\textasciicircum{}\{kx\} \textbackslash{}, dx = \textbackslash{}frac\{1\}\{k\}e\textasciicircum{}\{kx\} + C\textdollar{}
+4. \textdollar{}\textbackslash{}int \textbackslash{}sin(kx) \textbackslash{}, dx = -\textbackslash{}frac\{1\}\{k\}\textbackslash{}cos(kx) + C\textdollar{} dan \textdollar{}\textbackslash{}int \textbackslash{}cos(kx) \textbackslash{}, dx = \textbackslash{}frac\{1\}\{k\}\textbackslash{}sin(kx) + C\textdollar{}
+5. Teknik Integrasi: Substitusi (\textdollar{}\textbackslash{}int f(g(x))g'(x)dx = \textbackslash{}int f(u)du\textdollar{}) dan
+\end{eulercomment}
+\begin{eulerttcomment}
+   Integral Parsial ($\(\backslash\)int u \(\backslash\), dv = uv - \(\backslash\)int v \(\backslash\), du$).
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\eulersubheading{4.2 Contoh Perhitungan dan Kurva Keluarga Antiturunan}
+\begin{eulercomment}
+Contoh 4.1 (Integral Substitusi Trigonometri \& Eksponensial):
+Hitunglah \textdollar{}\textbackslash{}int x e\textasciicircum{}\{-x\textasciicircum{}2\} \textbackslash{}, dx\textdollar{} dan \textdollar{}\textbackslash{}int \textbackslash{}frac\{\textbackslash{}ln(x)\}\{x\} \textbackslash{}, dx\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('integrate(x*exp(-x^2), x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {x\,e^ {- x^2 }}{\;dx}=-\frac{e^ {- x^2 }}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(log(x)/x, x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {\frac{\log x}{x}}{\;dx}=\frac{\log ^2x}{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Contoh 4.2 (Visualisasi Keluarga Kurva Antiturunan):
+Diberikan \textdollar{}f(x) = 3x\textasciicircum{}2 - 3\textdollar{}. Antiturunannya adalah \textdollar{}F(x) = x\textasciicircum{}3 - 3x + C\textdollar{}.
+Berikut adalah kurva \textdollar{}f(x)\textdollar{} (hitam) beserta beberapa kurva antiturunannya untuk \textdollar{}C = -2, 0, 2, 4\textdollar{}:
+\end{eulercomment}
+\begin{eulerprompt}
+>function f4(x) &= 3*x^2 - 3;
+>function F4(x) &= integrate(f4(x), x); $'F4(x) = F4(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it F_4}\left(x\right)=x^3-3\,x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["f4(x)","F4(x)-2","F4(x)","F4(x)+2","F4(x)+4"],-2.5,2.5,color=[black,blue,red,green,cyan]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-041.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Setiap kurva antiturunan memiliki kemiringan garis singgung yang identik pada setiap
+absis \textdollar{}x\textdollar{} yang sama (hanya bergeser secara vertikal sejauh konstanta \textdollar{}C\textdollar{}), dan titik
+ekstrem lokal pada kurva \textdollar{}F(x)\textdollar{} tepat berada pada titik potong kurva \textdollar{}f(x)\textdollar{} dengan sumbu-x (\textdollar{}x = \textbackslash{}pm 1\textdollar{}).
+
+Contoh 4.3 (Integral Parsial dari Buku Kalkulus):
+Hitunglah \textdollar{}\textbackslash{}int x\textasciicircum{}2 \textbackslash{}sin(x) \textbackslash{}, dx\textdollar{} dan \textdollar{}\textbackslash{}int e\textasciicircum{}x \textbackslash{}cos(x) \textbackslash{}, dx\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('integrate(x^2*sin(x), x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {x^2\,\sin x}{\;dx}=2\,x\,\sin x+\left(2-x^2\right)\,\cos x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(exp(x)*cos(x), x))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int {e^{x}\,\cos x}{\;dx}=\frac{e^{x}\,\left(\sin x+\cos x\right)
+ }{2}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan hasil:
+Maxima menyelesaikan kedua integral parsial berulang tersebut secara eksak.
+Untuk \textdollar{}\textbackslash{}int e\textasciicircum{}x \textbackslash{}cos(x) dx\textdollar{}, hasilnya adalah \textdollar{}\textbackslash{}frac\{e\textasciicircum{}x(\textbackslash{}sin(x)+\textbackslash{}cos(x))\}\{2\} + C\textdollar{}.
+
+
+==============================================================================
+5. INTEGRAL TENTU DAN APLIKASINYA
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{5.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+Integral tentu dari fungsi \textdollar{}f\textdollar{} pada selang \textdollar{}[a, b]\textdollar{} didefinisikan sebagai limit jumlah Riemann:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_a^b f(x) \, dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \Delta x
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Berdasarkan Teorema Dasar Kalkulus (TDK), jika \textdollar{}f\textdollar{} kontinu pada \textdollar{}[a, b]\textdollar{} dan \textdollar{}F\textdollar{} adalah
+sembarang antiturunan dari \textdollar{}f\textdollar{}, maka:
+\end{eulercomment}
+\begin{eulerformula}
+\[
+\int_a^b f(x) \, dx = F(b) - F(a).
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Pembuktian nilai integral tak wajar \textdollar{}\textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-x\textasciicircum{}2\} \textbackslash{}, dx = \textbackslash{}frac\{\textbackslash{}sqrt\{\textbackslash{}pi\}\}\{2\}\textdollar{} (dari modul):
+Penjelasan: Misalkan \textdollar{}I = \textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-x\textasciicircum{}2\} dx\textdollar{}. Maka \textdollar{}I\textasciicircum{}2 = \textbackslash{}left(\textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-x\textasciicircum{}2\} dx\textbackslash{}right)\textbackslash{}left(\textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-y\textasciicircum{}2\} dy\textbackslash{}right) = \textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty \textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-(x\textasciicircum{}2+y\textasciicircum{}2)\} dx dy\textdollar{}.
+Dengan mengubah ke koordinat kutub (\textdollar{}x\textasciicircum{}2+y\textasciicircum{}2 = r\textasciicircum{}2\textdollar{}, \textdollar{}dx dy = r dr d\textbackslash{}theta\textdollar{}, \textdollar{}0 \textbackslash{}le r \textless{} \textbackslash{}infty\textdollar{}, \textdollar{}0 \textbackslash{}le \textbackslash{}theta \textbackslash{}le \textbackslash{}pi/2\textdollar{}):
+\textdollar{}I\textasciicircum{}2 = \textbackslash{}int\_0\textasciicircum{}\{\textbackslash{}pi/2\} \textbackslash{}int\_0\textasciicircum{}\textbackslash{}infty e\textasciicircum{}\{-r\textasciicircum{}2\} r dr d\textbackslash{}theta = \textbackslash{}frac\{\textbackslash{}pi\}\{2\} \textbackslash{}left[-\textbackslash{}frac\{1\}\{2\}e\textasciicircum{}\{-r\textasciicircum{}2\}\textbackslash{}right]\_0\textasciicircum{}\textbackslash{}infty = \textbackslash{}frac\{\textbackslash{}pi\}\{4\} \textbackslash{}implies I = \textbackslash{}frac\{\textbackslash{}sqrt\{\textbackslash{}pi\}\}\{2\}\textdollar{}.
+
+\end{eulercomment}
+\eulersubheading{5.2 Contoh Aplikasi Integral Tentu (Luas, Volume Benda Putar, Panjang Kurva)}
+\begin{eulercomment}
+Soal 5.1 (Luas Daerah di Antara Dua Kurva):
+Tentukan luas daerah yang dibatasi oleh kurva \textdollar{}y = 4 - x\textasciicircum{}2\textdollar{} dan garis \textdollar{}y = x + 2\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function c1(x) &= 4 - x^2;
+>function c2(x) &= x + 2;
+>batas &= solve(c1(x)=c2(x), x); $batas
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=1 , x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(c1(x)-c2(x), x, -2, 1))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{-2}^{1}{-x^2-x+2\;dx}=\frac{9}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>x = linspace(-2, 1, 200); xi = flipx(x);
+>plot2d("c1(x)",-3,2); plot2d("c2(x)",>add,color=red); ...
+>plot2d(x|xi, c1(x)|c2(xi), >filled, style="/", fillcolor=cyan, >add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-046.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Kedua kurva berpotongan di \textdollar{}x = -2\textdollar{} dan \textdollar{}x = 1\textdollar{}. Dengan kurva parabola berada di atas
+garis lurus pada \textdollar{}[-2, 1]\textdollar{}, luas daerah yang diarsir adalah \textdollar{}\textbackslash{}int\_\{-2\}\textasciicircum{}1 ((4-x\textasciicircum{}2)-(x+2))dx = \textbackslash{}frac\{9\}\{2\} = 4.5\textdollar{}.
+
+Soal 5.2 (Volume Benda Putar - Metode Cakram):
+Hitunglah volume benda putar yang terjadi jika daerah di bawah kurva \textdollar{}y = \textbackslash{}sqrt\{x\}\textdollar{}
+pada interval \textdollar{}[0, 4]\textdollar{} diputar mengelilingi sumbu-x sejauh \textdollar{}360\textasciicircum{}\textbackslash{}circ\textdollar{}.
+Rumus: \textdollar{}V = \textbackslash{}pi \textbackslash{}int\_a\textasciicircum{}b [f(x)]\textasciicircum{}2 \textbackslash{}, dx\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function fv(x) &= sqrt(x);
+>$showev('integrate(pi * fv(x)^2, x, 0, 4))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\pi\,\int_{0}^{4}{x\;dx}=8\,\pi
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot3d("x", "sqrt(x)*cos(y)", "sqrt(x)*sin(y)", ...
+>xmin=0, xmax=4, ymin=0, ymax=2*pi, n=[30,40], >hue):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-048.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Volume paraboloida yang terbentuk adalah \textdollar{}\textbackslash{}pi \textbackslash{}int\_0\textasciicircum{}4 (\textbackslash{}sqrt\{x\})\textasciicircum{}2 dx = \textbackslash{}pi \textbackslash{}left[\textbackslash{}frac\{1\}\{2\}x\textasciicircum{}2\textbackslash{}right]\_0\textasciicircum{}4 = 8\textbackslash{}pi \textbackslash{}approx 25.1327\textdollar{} satuan volume.
+
+Soal 5.3 (Pembuktian Keliling Lingkaran dengan Panjang Kurva Parametrik):
+Tunjukkan bahwa keliling lingkaran berjari-jari \textdollar{}r\textdollar{} adalah \textdollar{}K = 2\textbackslash{}pi r\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>&assume(r>0);
+>function xl(t) &= r*cos(t);
+>function yl(t) &= r*sin(t);
+>dsl &= trigsimp(sqrt(diff(xl(t),t)^2 + diff(yl(t),t)^2)); $dsl
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+r
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$showev('integrate(dsl, t, 0, 2*pi))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2\,\pi\,r=2\,\pi\,r
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>&forget(r>0); 
+>plot2d("cos(x)","sin(x)",xmin=0,xmax=2*pi,square=1):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-051.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Elemen panjang busur \textdollar{}ds = \textbackslash{}sqrt\{(-r\textbackslash{}sin t)\textasciicircum{}2 + (r\textbackslash{}cos t)\textasciicircum{}2\} = r\textdollar{}. Diintegralkan dari
+\textdollar{}0\textdollar{} sampai \textdollar{}2\textbackslash{}pi\textdollar{} menghasilkan keliling lingkaran \textdollar{}2\textbackslash{}pi r\textdollar{}.
+
+Soal 5.4 (Kurvatur Kurva Eksponensial \textdollar{}y = e\textasciicircum{}x\textdollar{}):
+Tentukan fungsi kurvatur \textdollar{}\textbackslash{}kappa(x)\textdollar{} dari kurva \textdollar{}y = e\textasciicircum{}x\textdollar{} dan nilai kurvaturnya di \textdollar{}x = 0\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function fe(x) &= exp(x);
+>function ke(x) &= diff(fe(x),x,2)/(1 + diff(fe(x),x)^2)^(3/2); $'kappa(x) = ke(x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it kappa}\left(x\right)=\frac{e^{x}}{\left(e^{2\,x}+1\right)^{
+ \frac{3}{2}}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$ke(0), $float(%)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\frac{1}{2^{\frac{3}{2}}}
+\]
+\end{eulerformula}
+\begin{eulerformula}
+\[
+0.3535533905932737
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot2d(["fe(x)","ke(x)"],-2,2,color=[blue,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-055.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Kurvatur untuk \textdollar{}y = e\textasciicircum{}x\textdollar{} adalah \textdollar{}\textbackslash{}kappa(x) = \textbackslash{}frac\{e\textasciicircum{}x\}\{(1+e\textasciicircum{}\{2x\})\textasciicircum{}\{3/2\}\}\textdollar{}. Pada titik \textdollar{}(0,1)\textdollar{},
+kelengkungannya bernilai \textdollar{}\textbackslash{}frac\{1\}\{2\textbackslash{}sqrt\{2\}\} \textbackslash{}approx 0.35355\textdollar{}.
+
+
+==============================================================================
+6. BARISAN DAN DERET
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{6.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+1. Barisan Tak Hingga \textdollar{}\textbackslash{}\{a\_n\textbackslash{}\}\textdollar{}: Suatu fungsi yang daerah asalnya adalah himpunan bilangan
+\end{eulercomment}
+\begin{eulerttcomment}
+   asli $\(\backslash\)\{1, 2, 3, \(\backslash\)dots\(\backslash\)\}$. Barisan $\(\backslash\)\{a_n\(\backslash\)\}$ dikatakan konvergen ke $L$ jika $\(\backslash\)lim_\{n \(\backslash\)to \(\backslash\)infty\} a_n = L$.
+   Jika limitnya tidak ada atau tak hingga, barisan dikatakan divergen.
+\end{eulerttcomment}
+\begin{eulercomment}
+2. Deret Tak Hingga \textdollar{}\textbackslash{}sum\_\{n=1\}\textasciicircum{}\textbackslash{}infty a\_n\textdollar{}: Penjumlahan suku-suku barisan. Didefinisikan melalui
+\end{eulercomment}
+\begin{eulerttcomment}
+   barisan jumlah parsial $S_N = \(\backslash\)sum_\{n=1\}^N a_n$. Jika $\(\backslash\)lim_\{N \(\backslash\)to \(\backslash\)infty\} S_N = S$ (berhingga),
+   maka deret konvergen dengan jumlah $S$.
+\end{eulerttcomment}
+\begin{eulercomment}
+3. Deret Geometri: \textdollar{}\textbackslash{}sum\_\{n=0\}\textasciicircum{}\textbackslash{}infty a r\textasciicircum{}n = \textbackslash{}frac\{a\}\{1-r\}\textdollar{} (konvergen jika \textdollar{}\textbar{}r\textbar{} \textless{} 1\textdollar{}).
+4. Deret-p: \textdollar{}\textbackslash{}sum\_\{n=1\}\textasciicircum{}\textbackslash{}infty \textbackslash{}frac\{1\}\{n\textasciicircum{}p\}\textdollar{} (konvergen jika \textdollar{}p \textgreater{} 1\textdollar{}, divergen jika \textdollar{}p \textbackslash{}le 1\textdollar{}).
+5. Deret Taylor \& Maclaurin: Representasi fungsi sebagai deret pangkat di sekitar \textdollar{}x=a\textdollar{}:
+\end{eulercomment}
+\begin{eulerttcomment}
+   $f(x) = \(\backslash\)sum_\{k=0\}^\(\backslash\)infty \(\backslash\)frac\{f^\{(k)\}(a)\}\{k!\}(x-a)^k$.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\eulersubheading{6.2 Perhitungan Limit Barisan dan Jumlah Deret di EMT}
+\begin{eulercomment}
+Contoh 6.1 (Limit Barisan):
+Selidiki kekonvergenan barisan \textdollar{}a\_n = \textbackslash{}frac\{3n\textasciicircum{}2 - 2n + 1\}\{5n\textasciicircum{}2 + 4\}\textdollar{} dan gambarkan 30 suku pertamanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>$showev('limit((3*n^2-2*n+1)/(5*n^2+4), n, inf))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\lim_{n\rightarrow \infty }{\frac{3\,n^2-2\,n+1}{5\,n^2+4}}=\frac{3
+ }{5}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>nvec = 1:30; avec = (3*nvec^2-2*nvec+1)/(5*nvec^2+4);
+>plot2d(nvec, avec, >points, style="o#"); plot2d("0.6",1,30,color=red,>add):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-057.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Limit barisan saat \textdollar{}n \textbackslash{}to \textbackslash{}infty\textdollar{} adalah \textdollar{}3/5 = 0.6\textdollar{}, sehingga barisan konvergen ke \textdollar{}0.6\textdollar{}.
+Pada plot terlihat titik-titik suku barisan semakin merapat ke garis horizontal \textdollar{}y = 0.6\textdollar{}.
+
+Contoh 6.2 (Deret Berhingga dan Tak Hingga):
+Hitung jumlah deret geometri \textdollar{}\textbackslash{}sum\_\{k=0\}\textasciicircum{}\textbackslash{}infty 5 \textbackslash{}left(\textbackslash{}frac\{1\}\{3\}\textbackslash{}right)\textasciicircum{}k\textdollar{} dan deret teleskopik
+\textdollar{}\textbackslash{}sum\_\{k=1\}\textasciicircum{}n \textbackslash{}frac\{1\}\{k(k+1)\}\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>$'sum(5*(1/3)^k, k, 0, inf) = ev(sum(5*(1/3)^k, k, 0, inf), simpsum=true)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+5\,\sum_{k=0}^{\infty }{\frac{1}{3^{k}}}=\frac{15}{2}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$'sum(1/(k*(k+1)), k, 1, n) = factor(ev(sum(1/(k*(k+1)), k, 1, n), simpsum=true))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=1}^{n}{\frac{1}{k\,\left(k+1\right)}}=\sum_{k=1}^{n}{\frac{
+ 1}{k\,\left(k+1\right)}}
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$'sum(1/(k*(k+1)), k, 1, inf) = ev(sum(1/(k*(k+1)), k, 1, inf), simpsum=true)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sum_{k=1}^{\infty }{\frac{1}{k\,\left(k+1\right)}}=\sum_{k=1}^{
+ \infty }{\frac{1}{k^2+k}}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan hasil:
+Deret geometri dengan \textdollar{}a=5\textdollar{} dan \textdollar{}r=1/3\textdollar{} konvergen ke \textdollar{}\textbackslash{}frac\{5\}\{1 - 1/3\} = \textbackslash{}frac\{15\}\{2\} = 7.5\textdollar{}.
+Deret teleskopik memiliki jumlah parsial ke-n sebesar \textdollar{}\textbackslash{}frac\{n\}\{n+1\}\textdollar{}, dan jumlah tak hingganya adalah \textdollar{}1\textdollar{}.
+
+Contoh 6.3 (Deret Maclaurin untuk \textdollar{}\textbackslash{}sin(x)\textdollar{} dan Visualisasi Hampiran):
+\end{eulercomment}
+\begin{eulerprompt}
+>$'sin(x) = taylor(sin(x), x, 0, 9)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\sin x=\frac{x^9}{362880}-\frac{x^7}{5040}+\frac{x^5}{120}-\frac{x^
+ 3}{6}+x
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>p1 &= taylor(sin(x),x,0,1); p3 &= taylor(sin(x),x,0,3); p5 &= taylor(sin(x),x,0,5);
+>plot2d(["sin(x)", &p1, &p3, &p5], -pi, pi, c=-2, d=2, color=[black,blue,green,red]):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-062.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Semakin tinggi derajat polinomial Taylor yang diambil (\textdollar{}n=1, 3, 5\textdollar{}), kurva hampiran semakin
+berimpit dengan kurva \textdollar{}\textbackslash{}sin(x)\textdollar{} asli pada interval yang semakin lebar di sekitar \textdollar{}x = 0\textdollar{}.
+
+
+==============================================================================
+7. FUNGSI MULTIVARIABEL
+==============================================================================
+
+\end{eulercomment}
+\eulersubheading{7.1 Uraian Materi (Teori)}
+\begin{eulercomment}
+1. Definisi: Fungsi dua variabel \textdollar{}z = f(x, y)\textdollar{} memetakan setiap pasangan terurut bilangan riil
+\end{eulercomment}
+\begin{eulerttcomment}
+   $(x, y)$ dalam daerah asal $D \(\backslash\)subseteq \(\backslash\)mathbb\{R\}^2$ ke sebuah bilangan riil tunggal $z$.
+   Grafik fungsi $f$ merupakan permukaan (surface) di ruang dimensi tiga ($\(\backslash\)mathbb\{R\}^3$).
+\end{eulerttcomment}
+\begin{eulercomment}
+2. Turunan Parsial: Jika \textdollar{}z = f(x, y)\textdollar{}, maka turunan parsial terhadap \textdollar{}x\textdollar{} (\textdollar{}f\_x\textdollar{} atau \textdollar{}\textbackslash{}frac\{\textbackslash{}partial z\}\{\textbackslash{}partial x\}\textdollar{})
+\end{eulercomment}
+\begin{eulerttcomment}
+   diperoleh dengan menganggap $y$ sebagai konstanta dan menurunkan terhadap $x$:
+   $f_x(x, y) = \(\backslash\)lim_\{h \(\backslash\)to 0\} \(\backslash\)frac\{f(x+h, y) - f(x, y)\}\{h\}$.
+   Demikian pula turunan parsial terhadap $y$ ($f_y$ atau $\(\backslash\)frac\{\(\backslash\)partial z\}\{\(\backslash\)partial y\}$) diperoleh
+   dengan menganggap $x$ sebagai konstanta.
+\end{eulerttcomment}
+\begin{eulercomment}
+3. Integral Lipat Dua: Integral lipat dua dari \textdollar{}f(x, y)\textdollar{} atas daerah persegi panjang
+\end{eulercomment}
+\begin{eulerttcomment}
+   $R = [a, b] \(\backslash\)times [c, d]$ dihitung menggunakan integral berulang (Teorema Fubini):
+   $\(\backslash\)iint_R f(x, y) \(\backslash\), dA = \(\backslash\)int_a^b \(\backslash\)int_c^d f(x, y) \(\backslash\), dy \(\backslash\), dx = \(\backslash\)int_c^d \(\backslash\)int_a^b f(x, y) \(\backslash\), dx \(\backslash\), dy$.
+   Jika $f(x, y) \(\backslash\)ge 0$, integral lipat dua ini menyatakan volume benda pejal di bawah permukaan
+   $z = f(x, y)$ dan di atas bidang-$xy$.
+\end{eulerttcomment}
+\begin{eulercomment}
+
+\end{eulercomment}
+\eulersubheading{7.2 Grafik 3D, Turunan Parsial, dan Integral Lipat Dua di EMT}
+\begin{eulercomment}
+Soal 7.1 (Visualisasi Permukaan 3D \& Plot Kontur):
+Diberikan fungsi dua variabel \textdollar{}f(x, y) = \textbackslash{}sin(x)\textbackslash{}cos(y)\textdollar{} dan paraboloida hiperbolik (pelana)
+\textdollar{}g(x, y) = x\textasciicircum{}2 - y\textasciicircum{}2\textdollar{}. Gambarkan grafik permukaannya dalam 3D.
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("sin(x)*cos(y)",-pi,pi,-pi,pi,>hue,grid=30):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-063.png}
+\begin{eulerprompt}
+>plot3d("x^2 - y^2",-2,2,-2,2,>hue,>contour,grid=30):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-064.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Perintah `plot3d` memvisualisasikan permukaan 3D dari fungsi dua variabel, di mana opsi `\textgreater{}hue`
+memberikan pewarnaan berdasarkan ketinggian \textdollar{}z\textdollar{} dan `\textgreater{}contour` menampilkan garis-garis ketinggian.
+
+Soal 7.2 (Turunan Parsial Tingkat Pertama dan Kedua):
+Tentukan semua turunan parsial tingkat pertama (\textdollar{}f\_x, f\_y\textdollar{}) dan tingkat kedua
+(\textdollar{}f\_\{xx\}, f\_\{yy\}, f\_\{xy\}, f\_\{yx\}\textdollar{}) dari fungsi \textdollar{}f(x, y) = x\textasciicircum{}3 y\textasciicircum{}2 + e\textasciicircum{}\{xy\} \textbackslash{}sin(y)\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f7(x,y) &= x^3*y^2 + exp(x*y)*sin(y);
+>fx &= diff(f7(x,y), x); $'f_x = fx
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_x}=y\,e^{x\,y}\,\sin y+3\,x^2\,y^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>fy &= diff(f7(x,y), y); $'f_y = fy
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_y}=x\,e^{x\,y}\,\sin y+e^{x\,y}\,\cos y+2\,x^3\,y
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>fxx &= diff(fx, x); $'f_xx = fxx
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_xx}=y^2\,e^{x\,y}\,\sin y+6\,x\,y^2
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>fyy &= diff(fy, y); $'f_yy = fyy
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_yy}=x^2\,e^{x\,y}\,\sin y-e^{x\,y}\,\sin y+2\,x\,e^{x\,y}
+ \,\cos y+2\,x^3
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>fxy &= diff(fx, y); $'f_xy = fxy
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_xy}=x\,y\,e^{x\,y}\,\sin y+e^{x\,y}\,\sin y+y\,e^{x\,y}\,
+ \cos y+6\,x^2\,y
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>fyx &= diff(fy, x); $'f_yx = fyx
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it f\_\_yx}=x\,y\,e^{x\,y}\,\sin y+e^{x\,y}\,\sin y+y\,e^{x\,y}\,
+ \cos y+6\,x^2\,y
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan hasil:
+Terlihat bahwa \textdollar{}f\_\{xy\} = f\_\{yx\}\textdollar{}, yang membuktikan berlakunya Teorema Clairaut mengenai
+kesamaan turunan parsial campuran untuk fungsi yang kontinu turunan keduanya.
+
+Soal 7.3 (Aplikasi Integral Lipat Dua - Volume di Bawah Permukaan):
+Hitunglah volume benda pejal yang terletak di bawah permukaan paraboloida
+\textdollar{}z = 16 - x\textasciicircum{}2 - 2y\textasciicircum{}2\textdollar{} dan di atas daerah persegi panjang \textdollar{}R = [0, 2] \textbackslash{}times [0, 2]\textdollar{}.
+\end{eulercomment}
+\begin{eulerprompt}
+>function z7(x,y) &= 16 - x^2 - 2*y^2;
+>$showev('integrate('integrate(z7(x,y), y, 0, 2), x, 0, 2))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\int_{0}^{2}{\int_{0}^{2}{-2\,y^2-x^2+16\;dy}\;dx}=48
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>plot3d("16 - x^2 - 2*y^2",0,2,0,2,zmin=0,>hue,grid=25):
+\end{eulerprompt}
+\eulerimg{17}{images/TugasAplikom6Kholisha25030630092-072.png}
+\begin{eulercomment}
+Penjelasan hasil:
+Dengan integral berulang, pertama diintegralkan terhadap \textdollar{}y\textdollar{} dari \textdollar{}0\textdollar{} hingga \textdollar{}2\textdollar{} menghasilkan
+\textdollar{}\textbackslash{}int\_0\textasciicircum{}2 (16 - x\textasciicircum{}2 - 2y\textasciicircum{}2) dy = \textbackslash{}frac\{80\}\{3\} - 2x\textasciicircum{}2\textdollar{}, kemudian diintegralkan terhadap \textdollar{}x\textdollar{}
+dari \textdollar{}0\textdollar{} hingga \textdollar{}2\textdollar{} menghasilkan volume eksak sebesar \textdollar{}48\textdollar{} satuan volume.
+
+Soal 7.4 (Aplikasi Ekstrem Fungsi Dua Variabel):
+Tentukan titik stasioner dari fungsi \textdollar{}h(x, y) = x\textasciicircum{}2 + y\textasciicircum{}2 - 4x - 6y + 15\textdollar{} dan tentukan
+nilai minimumnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function h7(x,y) &= x^2 + y^2 - 4*x - 6*y + 15;
+>sol7 &= solve([diff(h7(x,y),x)=0, diff(h7(x,y),y)=0], [x,y]); $sol7
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ \left[ x=2 , y=3 \right]  \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$h7(2, 3)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+2
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Penjelasan hasil:
+Sistem persamaan \textdollar{}h\_x = 2x - 4 = 0\textdollar{} dan \textdollar{}h\_y = 2y - 6 = 0\textdollar{} menghasilkan titik kritis \textdollar{}(2, 3)\textdollar{}.
+Karena turunan keduanya \textdollar{}h\_\{xx\} = 2 \textgreater{} 0\textdollar{} dan diskriminan \textdollar{}D = h\_\{xx\}h\_\{yy\} - h\_\{xy\}\textasciicircum{}2 = 4 \textgreater{} 0\textdollar{},
+maka \textdollar{}(2, 3)\textdollar{} adalah titik minimum lokal (sekaligus global) dengan nilai minimum \textdollar{}h(2, 3) = 2\textdollar{}.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}
